@@ -7,15 +7,13 @@ import { Divider } from '../components/common/Divider';
 import { GlassCard } from '../components/ui/GlassCard';
 import { CalendarDays, AlertTriangle, CheckCircle, MessageSquare } from 'lucide-react';
 import { DEFAULT_EVENT_TYPE, MEHENDI_ENABLED } from '../config/siteFeatures';
+import { getTodayDateInputValue } from '../utils/dateInput';
 
 interface AvailabilityFormInputs {
   name: string;
   phone: string;
-  whatsappNumber: string;
-  email: string;
   eventType: string;
   eventDate: string;
-  location: string;
   message: string;
 }
 
@@ -28,22 +26,20 @@ export const Availability: React.FC = () => {
   const [statusMessage, setStatusMessage] = useState<'available' | 'limited' | 'booked' | 'unknown'>('unknown');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const today = getTodayDateInputValue();
 
   const { register, handleSubmit, formState: { errors }, setValue, reset } = useForm<AvailabilityFormInputs>({
     defaultValues: {
       name: '',
       phone: '',
-      whatsappNumber: '',
-      email: '',
       eventType: DEFAULT_EVENT_TYPE,
       eventDate: '',
-      location: '',
       message: ''
     }
   });
 
   const checkDateAvailability = (dateStr: string) => {
-    if (!dateStr) return;
+    if (!dateStr || dateStr < today) return;
     
     // Find matching date item
     const matched = availabilityList?.find(item => item.date === dateStr);
@@ -66,6 +62,9 @@ export const Availability: React.FC = () => {
       // Create inquiry lead profile
       await addInquiryMutation.mutateAsync({
         ...data,
+        email: '',
+        whatsappNumber: data.phone,
+        location: 'To be confirmed',
         budget: 'Not Specified',
         numberOfPeople: 1
       });
@@ -82,11 +81,11 @@ export const Availability: React.FC = () => {
         
         {/* Header */}
         <div className="max-w-2xl mx-auto mb-16">
-          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Booking Slots</span>
+          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Booking Slots</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             Check Availability
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
             Select your wedding date to see if Pradnya is available for bookings.
           </p>
           <Divider variant="simple" />
@@ -102,7 +101,7 @@ export const Availability: React.FC = () => {
               Request Received Successfully!
             </h3>
             
-            <p className="font-sans text-sm text-brand-charcoal/80 leading-relaxed mb-8 max-w-md mx-auto">
+            <p className="font-sans text-sm text-brand-charcoal leading-relaxed mb-8 max-w-md mx-auto">
               Thank you. We have received your request and will confirm availability shortly. Our studio coordinator will contact you directly on your WhatsApp number.
             </p>
 
@@ -119,10 +118,10 @@ export const Availability: React.FC = () => {
                 Check Another Date
               </Button>
               <a
-                href="https://wa.me/917040496065?text=Hi%20Pradnya%20Studio%2C%20I%20just%20submitted%20an%20availability%20check%20request%20online%20for%20my%20wedding%20date."
+                href="https://wa.me/917050500350?text=Hi%20Pradnya%20Studio%2C%20I%20just%20submitted%20an%20availability%20check%20request%20online%20for%20my%20wedding%20date."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-2 py-3.5 px-6 rounded bg-[#25D366] text-white uppercase text-xs tracking-widest font-semibold hover:bg-[#20ba5a] transition-all"
+                className="flex items-center space-x-2 py-3.5 px-6 rounded bg-brand-green text-brand-ivory uppercase text-xs tracking-widest font-semibold hover:bg-brand-green-light transition-all"
               >
                 <MessageSquare className="w-4 h-4 fill-current" />
                 <span>Confirm on WhatsApp</span>
@@ -131,6 +130,16 @@ export const Availability: React.FC = () => {
           </GlassCard>
         ) : (
           <div className="space-y-8">
+            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 text-left" aria-label="Booking steps">
+              {["Choose a date", "Share your details"].map((label, index) => {
+                const complete = index === 0 && dateChecked;
+                const active = index === (dateChecked ? 1 : 0);
+                return <div key={label} className={`flex items-center gap-3 rounded border p-3 transition-colors ${active || complete ? 'border-brand-gold/50 bg-brand-gold/10' : 'border-brand-gold/15 bg-brand-beige/10'}`}>
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${complete ? 'bg-brand-green text-brand-ivory' : active ? 'border border-brand-green bg-brand-ivory text-brand-green' : 'border border-brand-gold/30 text-brand-charcoal'}`}>{complete ? <CheckCircle className="h-4 w-4" /> : index + 1}</span>
+                  <span className={`font-sans text-[9px] font-semibold uppercase tracking-wider sm:text-[10px] ${active || complete ? 'text-brand-green-dark' : 'text-brand-charcoal/70'}`}>{label}</span>
+                </div>;
+              })}
+            </div>
             
             {/* Step 1: Pick Date */}
             <GlassCard className="bg-brand-beige/25 border-brand-gold/20 p-8 max-w-2xl mx-auto text-left">
@@ -146,15 +155,21 @@ export const Availability: React.FC = () => {
                   </label>
                   <input
                     type="date"
+                    min={today}
                     value={selectedDate}
-                    onChange={(e) => setSelectedDate(e.target.value)}
+                    onChange={(e) => {
+                      setSelectedDate(e.target.value);
+                      setDateChecked(false);
+                    }}
                     className="w-full px-4 py-3 bg-brand-ivory border border-brand-gold/30 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold rounded focus:outline-none font-sans text-sm"
                   />
+                  {selectedDate && selectedDate < today && <p className="mt-1.5 font-sans text-xs text-brand-blush-deep">Choose today or a future date.</p>}
                 </div>
                 <Button 
                   onClick={() => checkDateAvailability(selectedDate)}
-                  disabled={!selectedDate}
+                  disabled={!selectedDate || selectedDate < today}
                   variant="primary"
+                  specular
                   className="w-full sm:w-auto py-3.5"
                 >
                   Verify Date
@@ -165,31 +180,31 @@ export const Availability: React.FC = () => {
               {dateChecked && (
                 <div className="mt-8 pt-6 border-t border-brand-gold/15 animate-fadeIn">
                   {statusMessage === 'available' && (
-                    <div className="p-4 bg-green-50 text-green-800 border border-green-200 rounded flex items-start space-x-3">
-                      <CheckCircle className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-brand-emerald-soft text-brand-green-dark border border-brand-green/20 rounded flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-brand-green-dark shrink-0 mt-0.5" />
                       <div>
                         <p className="font-serif text-base font-bold">Good News! Date is Available</p>
-                        <p className="font-sans text-xs text-green-700/90 mt-1">We are currently accepting bookings for {new Date(selectedDate).toLocaleDateString('en-IN', { dateStyle: 'long' })}. Fill out the form below to lock your slot.</p>
+                        <p className="font-sans text-xs text-brand-green-dark mt-1">We are currently accepting bookings for {new Date(selectedDate).toLocaleDateString('en-IN', { dateStyle: 'long' })}. Fill out the form below to lock your slot.</p>
                       </div>
                     </div>
                   )}
 
                   {statusMessage === 'limited' && (
-                    <div className="p-4 bg-yellow-50 text-yellow-800 border border-yellow-200 rounded flex items-start space-x-3">
-                      <AlertTriangle className="w-5 h-5 text-yellow-600 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-brand-champagne/30 text-brand-gold-dark border border-brand-gold/30 rounded flex items-start space-x-3">
+                      <AlertTriangle className="w-5 h-5 text-brand-gold-dark shrink-0 mt-0.5" />
                       <div>
                         <p className="font-serif text-base font-bold">Limited Slots Remaining</p>
-                        <p className="font-sans text-xs text-yellow-700/90 mt-1">{notes || 'We have existing bookings for this date, but can accommodate 1 additional bride. Please submit details immediately.'}</p>
+                        <p className="font-sans text-xs text-brand-gold-dark mt-1">{notes || 'We have existing bookings for this date, but can accommodate 1 additional bride. Please submit details immediately.'}</p>
                       </div>
                     </div>
                   )}
 
                   {statusMessage === 'booked' && (
-                    <div className="p-4 bg-red-50 text-red-800 border border-red-200 rounded flex items-start space-x-3">
-                      <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-brand-blush/40 text-brand-blush-deep border border-brand-blush-deep/30 rounded flex items-start space-x-3">
+                      <AlertTriangle className="w-5 h-5 text-brand-blush-deep shrink-0 mt-0.5" />
                       <div>
                         <p className="font-serif text-base font-bold">Fully Booked / Reserved</p>
-                        <p className="font-sans text-xs text-red-700/90 mt-1">{MEHENDI_ENABLED ? 'We are fully booked for bridal packages on this date. You can submit your details to join the waiting list or ask about family mehendi services.' : 'We are fully booked for bridal makeup on this date. You can still submit your details to ask about another event date or join the waitlist.'}</p>
+                        <p className="font-sans text-xs text-brand-blush-deep mt-1">{MEHENDI_ENABLED ? 'We are fully booked for bridal packages on this date. You can submit your details to join the waiting list or ask about family mehendi services.' : 'We are fully booked for bridal makeup on this date. You can still submit your details to ask about another event date or join the waitlist.'}</p>
                       </div>
                     </div>
                   )}
@@ -212,53 +227,29 @@ export const Availability: React.FC = () => {
                       {...register('name', { required: 'Name is required' })}
                     />
                     <Input
-                      label="Email Address"
-                      type="email"
-                      error={errors.email?.message}
-                      {...register('email', { required: 'Email is required' })}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <Input
-                      label="Mobile Phone"
+                      label="Phone / WhatsApp Number"
                       type="tel"
                       error={errors.phone?.message}
                       {...register('phone', { required: 'Phone is required' })}
                     />
-                    <Input
-                      label="WhatsApp Number"
-                      type="tel"
-                      error={errors.whatsappNumber?.message}
-                      {...register('whatsappNumber', { required: 'WhatsApp number is required' })}
-                    />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <Input
-                      label="Event Type"
-                      as="select"
-                      options={[
-                        ...(MEHENDI_ENABLED ? [{ value: 'Bridal Mehendi & Makeup Combo', label: 'Bridal Mehendi & Makeup Combo' }] : []),
-                        { value: 'Bridal Makeup Only', label: 'Bridal Makeup Only' },
-                        ...(MEHENDI_ENABLED ? [{ value: 'Bridal Mehendi Only', label: 'Bridal Mehendi Only' }] : []),
-                        { value: 'Engagement/Reception', label: 'Engagement/Reception Styling' }
-                      ]}
-                      {...register('eventType')}
-                    />
-                    
-                    <Input
-                      label="Venue Location"
-                      placeholder="e.g. Shivajinagar, Baner, Hinjewadi"
-                      error={errors.location?.message}
-                      {...register('location', { required: 'Venue is required' })}
-                    />
-                  </div>
+                  <Input
+                    label="Event Type"
+                    as="select"
+                    options={[
+                      ...(MEHENDI_ENABLED ? [{ value: 'Bridal Mehendi & Makeup Combo', label: 'Bridal Mehendi & Makeup Combo' }] : []),
+                      { value: 'Bridal Makeup Only', label: 'Bridal Makeup Only' },
+                      ...(MEHENDI_ENABLED ? [{ value: 'Bridal Mehendi Only', label: 'Bridal Mehendi Only' }] : []),
+                      { value: 'Engagement/Reception', label: 'Engagement/Reception Styling' }
+                    ]}
+                    {...register('eventType')}
+                  />
 
                   <Input
                     label="Notes / Special Motifs"
                     as="textarea"
-                    placeholder="Provide details about your timings, guest count, or portrait requests..."
+                    placeholder="Anything else we should know? (optional)"
                     {...register('message')}
                   />
 
@@ -266,6 +257,7 @@ export const Availability: React.FC = () => {
                     type="submit" 
                     variant="primary" 
                     className="w-full justify-center py-4"
+                    specular
                     loading={addInquiryMutation.isPending}
                   >
                     Send Reservation Inquiry

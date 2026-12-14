@@ -80,7 +80,7 @@ const RouteLoading: React.FC = () => (
   <div className="min-h-screen flex items-center justify-center bg-brand-ivory text-brand-green-dark">
     <div className="text-center space-y-3">
       <div className="mx-auto h-10 w-10 rounded-full border-2 border-brand-gold border-t-transparent animate-spin" />
-      <p className="font-sans text-xs tracking-widest uppercase text-brand-gold font-semibold">
+      <p className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-semibold">
         Loading experience...
       </p>
     </div>

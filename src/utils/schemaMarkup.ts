@@ -10,7 +10,7 @@ export const getLocalBusinessSchema = () => {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
     "name": STUDIO_NAME,
-    "telephone": "+917040496065",
+    "telephone": "+917050500350",
     "image": [
       "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"

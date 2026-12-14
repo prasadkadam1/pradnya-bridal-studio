@@ -5,6 +5,7 @@ import { Button } from '../components/common/Button';
 import { Link } from 'react-router-dom';
 import { Check, X, MessageSquare, ShieldCheck } from 'lucide-react';
 import { MEHENDI_ENABLED } from '../config/siteFeatures';
+import StarBorder from '../components/ui/StarBorder';
 
 interface Package {
   name: string;
@@ -104,11 +105,11 @@ export const Packages: React.FC = () => {
         
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Investments</span>
+          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Investments</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             {MEHENDI_ENABLED ? 'Bridal Packages' : 'Bridal Makeup Packages'}
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
             Compare makeup and styling options for your celebrations. Final pricing depends on your event schedule and location.
           </p>
           <Divider variant="simple" />
@@ -116,18 +117,19 @@ export const Packages: React.FC = () => {
 
         {/* Tier Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-20">
-          {PACKAGES.map((pkg, idx) => (
-            <GlassCard
+          {PACKAGES.map((pkg, idx) => {
+            const card = <GlassCard
               key={idx}
               className={`flex flex-col h-full bg-brand-beige/25 p-6 sm:p-8 relative ${
                 pkg.isPopular 
-                  ? 'border-2 border-brand-gold/70 shadow-xl lg:-translate-y-4 bg-brand-beige/35' 
+                  ? 'border-2 border-brand-gold/70 shadow-xl bg-brand-beige/35' 
                   : 'border border-brand-gold/20'
               }`}
               hoverEffect={!pkg.isPopular} // don't wobble the featured card
+              glare={!pkg.isPopular}
             >
               {pkg.isPopular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-green-dark text-[10px] tracking-widest uppercase font-bold px-4 py-1.5 rounded-full shadow-md font-sans">
+                <div className="self-center bg-brand-gold text-brand-button-text text-[10px] tracking-widest uppercase font-bold px-4 py-1.5 rounded-full shadow-md font-sans mb-5">
                   Most Requested Tier
                 </div>
               )}
@@ -136,23 +138,23 @@ export const Packages: React.FC = () => {
                 <h3 className="font-serif text-2xl text-brand-green-dark font-bold">
                   {pkg.name}
                 </h3>
-                <p className="font-sans text-[11px] text-brand-charcoal/60 mt-1 leading-normal">
+                <p className="font-sans text-[11px] text-brand-charcoal mt-1 leading-normal">
                   {pkg.desc}
                 </p>
                 <div className="mt-4 flex justify-start items-baseline flex-wrap gap-x-2">
                   <span className="font-serif text-3xl sm:text-4xl font-bold text-brand-green">
                     {pkg.price}
                   </span>
-                  <span className="font-sans text-xs text-brand-charcoal/50 ml-1.5">Package rate</span>
+                  <span className="font-sans text-xs text-brand-charcoal ml-1.5">Package rate</span>
                 </div>
               </div>
 
               {/* Inclusions */}
               <div className="flex-grow space-y-4 mb-8 text-left">
-                <h4 className="font-sans text-[10px] uppercase tracking-wider text-brand-gold font-bold">
+                <h4 className="font-sans text-[10px] uppercase tracking-wider text-brand-gold-dark font-bold">
                   Inclusions:
                 </h4>
-                <ul className="space-y-3 font-sans text-xs text-brand-charcoal/85">
+                <ul className="space-y-3 font-sans text-xs text-brand-charcoal">
                   {pkg.inclusions.map((inc, i) => (
                     <li key={i} className="flex items-start space-x-2.5">
                       <Check className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
@@ -160,8 +162,8 @@ export const Packages: React.FC = () => {
                     </li>
                   ))}
                   {pkg.exclusions.map((exc, i) => (
-                    <li key={i} className="flex items-start space-x-2.5 text-brand-charcoal/45">
-                      <X className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start space-x-2.5 text-brand-charcoal">
+                      <X className="w-4 h-4 text-brand-blush-deep shrink-0 mt-0.5" />
                       <span className="line-through">{exc}</span>
                     </li>
                   ))}
@@ -175,17 +177,23 @@ export const Packages: React.FC = () => {
                   </Button>
                 </Link>
                 <a
-                  href={`https://wa.me/917040496065?text=Hi%20Pradnya%2C%20I%20saw%20your%20"${encodeURIComponent(pkg.name)}"%20package%20pricing%20and%20would%20love%20to%20verify%20date%20availability.`}
+                  href={`https://wa.me/917050500350?text=Hi%20Pradnya%2C%20I%20saw%20your%20"${encodeURIComponent(pkg.name)}"%20package%20pricing%20and%20would%20love%20to%20verify%20date%20availability.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center space-x-2 py-3.5 rounded border border-[#25D366] text-[#25D366] uppercase text-[10px] tracking-widest font-semibold hover:bg-green-50/5 transition-all text-center"
+                  className="w-full flex items-center justify-center space-x-2 py-3.5 rounded border border-brand-gold text-brand-green-dark uppercase text-[10px] tracking-widest font-semibold hover:bg-brand-gold/10 transition-all text-center"
                 >
                   <MessageSquare className="w-3.5 h-3.5 fill-current" />
                   <span>WhatsApp Quote</span>
                 </a>
               </div>
-            </GlassCard>
-          ))}
+            </GlassCard>;
+
+            return pkg.isPopular ? (
+              <StarBorder key={idx} className="lg:-translate-y-4">
+                {card}
+              </StarBorder>
+            ) : card;
+          })}
         </div>
 
         {/* Custom package trust block */}

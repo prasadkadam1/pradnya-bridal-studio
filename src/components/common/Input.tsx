@@ -11,8 +11,8 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTe
 
 export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement, InputProps>(
   ({ label, error, type = 'text', as = 'input', options = [], rows = 4, className = '', ...props }, ref) => {
-    const inputStyle = `w-full px-4 py-3 bg-brand-ivory text-brand-charcoal border ${
-      error ? 'border-red-500 focus:ring-red-200' : 'border-brand-gold/30 focus:border-brand-gold focus:ring-brand-gold-champagne/30'
+    const inputStyle = `w-full px-4 py-3 bg-brand-ivory text-brand-green-dark border ${
+      error ? 'border-brand-blush-deep focus:ring-brand-blush/50' : 'border-brand-gold/30 focus:border-brand-gold focus:ring-brand-gold-champagne/30'
     } rounded focus:outline-none focus:ring-2 transition-all font-sans text-sm ${className}`;
 
     return (
@@ -54,7 +54,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
         )}
 
         {error && (
-          <span className="font-sans text-xs text-red-500 mt-1">
+          <span className="font-sans text-xs text-brand-blush-deep mt-1">
             {error}
           </span>
         )}

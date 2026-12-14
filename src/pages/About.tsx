@@ -5,12 +5,14 @@ import { Button } from '../components/common/Button';
 import { Link } from 'react-router-dom';
 import { Award, Sparkles } from 'lucide-react';
 import { MEHENDI_ENABLED } from '../config/siteFeatures';
+import { motion } from 'framer-motion';
+import { CountUp } from '../components/ui/CountUp';
 
 export const About: React.FC = () => {
   const stats = [
-    { label: "Brides Adorned", val: "1,200+" },
-    { label: "Years in Industry", val: "8+" },
-    { label: "Makeup Techniques", val: "HD + Airbrush" },
+    { label: "Brides Adorned", count: 1200, suffix: "+" },
+    { label: "Years in Industry", count: 8, suffix: "+" },
+    { label: "Weddings Celebrated", count: 1200, suffix: "+" },
     { label: "Service Area", val: "Pune & PCMC" }
   ];
 
@@ -41,22 +43,28 @@ export const About: React.FC = () => {
           </div>
 
           {/* Story text (right) */}
-          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-            <span className="text-xs font-sans font-bold text-brand-gold uppercase tracking-widest block">
+          <motion.div
+            className="lg:col-span-7 text-center lg:text-left space-y-6"
+            initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="text-xs font-sans font-bold text-brand-gold-dark uppercase tracking-widest block">
               Meet the Artist
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark font-bold tracking-wide">
               Pradnya Kadam
             </h1>
-            <p className="font-serif text-lg italic text-brand-gold/80 font-medium">
+            <p className="font-serif text-lg italic text-brand-gold-dark font-medium">
               "Creating timeless bridal beauty is not just a profession; it is an act of love and devotion."
             </p>
             
-            <p className="font-sans text-sm text-brand-charcoal/80 leading-relaxed space-y-4">
+            <p className="font-sans text-sm text-brand-charcoal leading-relaxed space-y-4">
               For over eight years, I have had the privilege of helping brides across Pune, Talegaon, and PCMC feel radiant on their wedding day. What began as a passion for fine art has grown into a bridal makeup practice focused on HD and airbrush makeup, hair styling, and thoughtful event preparation.
             </p>
             
-            <p className="font-sans text-sm text-brand-charcoal/80 leading-relaxed">
+            <p className="font-sans text-sm text-brand-charcoal leading-relaxed">
               We understand the nervousness that comes with your wedding preparations. That is why we focus on trial sessions, detailed consultation meetings, and high-end international cosmetics to ensure your confidence matches your look on the wedding stage.
             </p>
 
@@ -72,7 +80,7 @@ export const About: React.FC = () => {
                 </Button>
               </Link>
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -83,8 +91,12 @@ export const About: React.FC = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-center">
             {stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col">
-                <span className="font-serif text-4xl font-bold text-brand-green-dark">{stat.val}</span>
-                <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal/65 mt-1">{stat.label}</span>
+                {stat.count ? (
+                  <CountUp to={stat.count} suffix={stat.suffix} label={stat.label} className="font-serif text-4xl font-bold text-brand-green-dark" />
+                ) : (
+                  <span className="font-serif text-4xl font-bold text-brand-green-dark">{stat.val}</span>
+                )}
+                <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal mt-1">{stat.label}</span>
               </div>
             ))}
           </div>
@@ -96,7 +108,7 @@ export const About: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-2xl mx-auto mb-16">
             <h2 className="font-serif text-3xl text-brand-green-dark tracking-wide font-bold">Studio Foundations</h2>
-            <p className="font-sans text-xs text-brand-charcoal/60 uppercase tracking-widest mt-2 font-bold">How We Work</p>
+            <p className="font-sans text-xs text-brand-charcoal uppercase tracking-widest mt-2 font-bold">How We Work</p>
             <Divider variant="simple" />
           </div>
 
@@ -107,7 +119,7 @@ export const About: React.FC = () => {
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-lg text-brand-green-dark font-bold mb-3">{val.title}</h3>
-                <p className="font-sans text-xs text-brand-charcoal/85 leading-relaxed">{val.desc}</p>
+                <p className="font-sans text-xs text-brand-charcoal leading-relaxed">{val.desc}</p>
               </GlassCard>
             ))}
           </div>
@@ -127,8 +139,8 @@ export const About: React.FC = () => {
             <Award className="w-8 h-8 text-brand-gold shrink-0" />
             <div>
               <h4 className="font-serif text-base text-brand-green font-bold">Certified HD Makeup Master</h4>
-              <p className="font-sans text-[11px] text-brand-charcoal/50 uppercase mt-0.5">International Makeup Academy</p>
-              <p className="font-sans text-xs text-brand-charcoal/70 mt-2 leading-relaxed">Advanced certifications in Airbrush coverage, skin color-correcting matching, and lighting styling.</p>
+              <p className="font-sans text-[11px] text-brand-charcoal uppercase mt-0.5">International Makeup Academy</p>
+              <p className="font-sans text-xs text-brand-charcoal mt-2 leading-relaxed">Advanced certifications in Airbrush coverage, skin color-correcting matching, and lighting styling.</p>
             </div>
           </div>
 
@@ -136,8 +148,8 @@ export const About: React.FC = () => {
             <Award className="w-8 h-8 text-brand-gold shrink-0" />
             <div>
               <h4 className="font-serif text-base text-brand-green font-bold">Pune Wedding Industry Awards</h4>
-              <p className="font-sans text-[11px] text-brand-charcoal/50 uppercase mt-0.5">Winner - Best Bridal Mehendi 2024</p>
-              <p className="font-sans text-xs text-brand-charcoal/70 mt-2 leading-relaxed">Recognized for delivering intricate storytelling couple figures and dark organic stain consistency.</p>
+              <p className="font-sans text-[11px] text-brand-charcoal uppercase mt-0.5">Winner - Best Bridal Mehendi 2024</p>
+              <p className="font-sans text-xs text-brand-charcoal mt-2 leading-relaxed">Recognized for delivering intricate storytelling couple figures and dark organic stain consistency.</p>
             </div>
           </div>}
 
@@ -145,8 +157,8 @@ export const About: React.FC = () => {
             <Award className="w-8 h-8 text-brand-gold shrink-0" />
             <div>
               <h4 className="font-serif text-base text-brand-green font-bold">Sajiri Mahotsav Accolade</h4>
-              <p className="font-sans text-[11px] text-brand-charcoal/50 uppercase mt-0.5">Honored Guest Stylist</p>
-              <p className="font-sans text-xs text-brand-charcoal/70 mt-2 leading-relaxed">Presented custom Nauvari saree draping masterclasses for local Pune makeup networks.</p>
+              <p className="font-sans text-[11px] text-brand-charcoal uppercase mt-0.5">Honored Guest Stylist</p>
+              <p className="font-sans text-xs text-brand-charcoal mt-2 leading-relaxed">Presented custom Nauvari saree draping masterclasses for local Pune makeup networks.</p>
             </div>
           </div>
 

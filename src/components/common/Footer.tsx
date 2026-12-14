@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               />
               <span className="flex flex-col">
                 <span className="font-serif text-2xl tracking-wider text-brand-gold font-bold leading-none">PRADNYA</span>
-                <span className="font-sans text-[10px] tracking-[0.3em] text-brand-gold/80 uppercase mt-0.5">
+                <span className="font-sans text-[10px] tracking-[0.3em] text-brand-gold-champagne uppercase mt-0.5">
                   {MEHENDI_ENABLED ? 'Bridal Beauty Studio' : 'Bridal Makeup Studio'}
                 </span>
               </span>
@@ -57,22 +57,22 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-serif text-lg text-brand-gold tracking-wide mb-6">Quick Links</h3>
+            <h3 className="font-serif text-lg text-brand-gold-champagne tracking-wide mb-6">Quick Links</h3>
             <ul className="space-y-3 text-sm font-sans">
               <li>
-                <Link to="/" className="hover:text-brand-gold transition-colors duration-300">Home</Link>
+                <Link to="/" className="hover:text-brand-gold-champagne transition-colors duration-300">Home</Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-brand-gold transition-colors duration-300">Our Services</Link>
+                <Link to="/services" className="hover:text-brand-gold-champagne transition-colors duration-300">Our Services</Link>
               </li>
               <li>
-                <Link to="/portfolio" className="hover:text-brand-gold transition-colors duration-300">Makeup Portfolio</Link>
+                <Link to="/portfolio" className="hover:text-brand-gold-champagne transition-colors duration-300">Makeup Portfolio</Link>
               </li>
               <li>
-                <Link to="/before-after" className="hover:text-brand-gold transition-colors duration-300">Transformations</Link>
+                <Link to="/before-after" className="hover:text-brand-gold-champagne transition-colors duration-300">Transformations</Link>
               </li>
               <li>
-                <Link to="/packages" className="hover:text-brand-gold transition-colors duration-300">Packages</Link>
+                <Link to="/packages" className="hover:text-brand-gold-champagne transition-colors duration-300">Packages</Link>
               </li>
               <li>
               </li>
@@ -81,28 +81,28 @@ export const Footer: React.FC = () => {
 
           {/* Services Links */}
           <div>
-            <h3 className="font-serif text-lg text-brand-gold tracking-wide mb-6">Our Specialities</h3>
+            <h3 className="font-serif text-lg text-brand-gold-champagne tracking-wide mb-6">Our Specialities</h3>
             <ul className="space-y-3 text-sm font-sans text-brand-ivory/80">
-              {MEHENDI_ENABLED && <li><Link to="/services/bridal-mehendi" className="hover:text-brand-gold transition-colors duration-300">Traditional Bridal Mehendi</Link></li>}
-              {MEHENDI_ENABLED && <li><Link to="/services/arabic-mehendi" className="hover:text-brand-gold transition-colors duration-300">Modern Arabic Henna</Link></li>}
+              {MEHENDI_ENABLED && <li><Link to="/services/bridal-mehendi" className="hover:text-brand-gold-champagne transition-colors duration-300">Traditional Bridal Mehendi</Link></li>}
+              {MEHENDI_ENABLED && <li><Link to="/services/arabic-mehendi" className="hover:text-brand-gold-champagne transition-colors duration-300">Modern Arabic Henna</Link></li>}
               <li>
-                <Link to="/services/bridal-makeup" className="hover:text-brand-gold transition-colors duration-300">HD Bridal Makeup</Link>
+                <Link to="/services/bridal-makeup" className="hover:text-brand-gold-champagne transition-colors duration-300">HD Bridal Makeup</Link>
               </li>
               <li>
-                <Link to="/services/reception-makeup" className="hover:text-brand-gold transition-colors duration-300">Reception Evening Glam</Link>
+                <Link to="/services/reception-makeup" className="hover:text-brand-gold-champagne transition-colors duration-300">Reception Evening Glam</Link>
               </li>
               <li>
-                <span className="text-brand-ivory/60">Professional Saree Draping</span>
+                <span className="text-brand-ivory/80">Professional Saree Draping</span>
               </li>
               <li>
-                <span className="text-brand-ivory/60">Creative Hair Styling</span>
+                <span className="text-brand-ivory/80">Creative Hair Styling</span>
               </li>
             </ul>
           </div>
 
           {/* Contact Details & Local SEO Map Link */}
           <div className="flex flex-col space-y-4">
-            <h3 className="font-serif text-lg text-brand-gold tracking-wide mb-2">The Studio</h3>
+            <h3 className="font-serif text-lg text-brand-gold-champagne tracking-wide mb-2">The Studio</h3>
             <ul className="space-y-4 text-sm font-sans text-brand-ivory/80">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
@@ -112,24 +112,24 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-brand-gold shrink-0" />
-                <a href="tel:+917040496065" className="hover:text-brand-gold transition-colors">
+                <a href="tel:+917050500350" className="hover:text-brand-gold-champagne transition-colors">
                   Call Studio
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <MessageCircle className="w-5 h-5 text-brand-gold shrink-0" />
                 <a
-                  href="https://wa.me/917040496065?text=Hi%20Pradnya%20Bridal%20Makeup%20Studio%2C%20I%20would%20like%20to%20book%20a%20bridal%20makeup%20consultation."
+                  href="https://wa.me/917050500350?text=Hi%20Pradnya%20Bridal%20Makeup%20Studio%2C%20I%20would%20like%20to%20book%20a%20bridal%20makeup%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-brand-gold transition-colors"
+                  className="hover:text-brand-gold-champagne transition-colors"
                 >
                   WhatsApp Inquiry
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-brand-gold shrink-0" />
-                <a href="mailto:pradnyakadam8027@gmail.com" className="hover:text-brand-gold transition-colors">
+                <a href="mailto:pradnyakadam8027@gmail.com" className="hover:text-brand-gold-champagne transition-colors">
                   contact pradnyabridalstudio
                 </a>
               </li>
@@ -139,14 +139,14 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Local SEO Cities Tags */}
-        <div className="border-t border-brand-gold/15 py-6 text-center text-xs font-sans text-brand-ivory/50">
+        <div className="border-t border-brand-gold/15 py-6 text-center text-xs font-sans text-brand-ivory/80">
           <p className="mb-2">
             Serving Brides across Pune • Talegaon Dabhade • Pimpri-Chinchwad • Hinjewadi • Baner • Wakad • Chakan • Nigdi • PCMC • Koregaon Park
           </p>
         </div>
 
         {/* Footer Bottom copyright */}
-        <div className="border-t border-brand-gold/15 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-brand-ivory/60">
+        <div className="border-t border-brand-gold/15 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-brand-ivory/80">
           <p>© {currentYear} {STUDIO_NAME}. All Rights Reserved.</p>
           <p className="flex items-center mt-4 sm:mt-0">
             Handcrafted with <Heart className="w-3.5 h-3.5 text-brand-gold fill-brand-gold mx-1" /> for Pune Brides.

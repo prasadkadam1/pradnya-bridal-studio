@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import img from "../assets/IMG_6672.JPG";
 import {
   Star,
   ArrowRight,
@@ -16,8 +17,18 @@ import {
 import { Divider } from "../components/common/Divider";
 import { Button } from "../components/common/Button";
 import { GlassCard } from "../components/ui/GlassCard";
+import BlurText from "../components/ui/BlurText";
+import Silk from "../components/ui/Silk";
+import ScrollVelocity from "../components/ui/ScrollVelocity";
 import { hasPortfolioImage } from '../utils/portfolioImages';
 import { DEFAULT_EVENT_TYPE, isPublicPortfolioEnabled, isPublicServiceEnabled, isPublicTestimonialEnabled, MEHENDI_ENABLED } from '../config/siteFeatures';
+
+const scrollRevealProps = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const },
+};
 
 export const Home: React.FC = () => {
   const { data: services } = useServices();
@@ -80,6 +91,28 @@ export const Home: React.FC = () => {
     <div className="overflow-hidden">
       {/* 1. Hero Section */}
       <section className="relative min-h-[auto] lg:min-h-[90vh] flex items-center bg-brand-green-dark text-brand-ivory py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+          <Silk
+            color="#4A1F3D"
+            sheenColor="#E9D5B7"
+            speed={5}
+            scale={1}
+            rotation={0}
+            sheen={0.5}
+            depth={0.5}
+            glow={0.3}
+            noiseIntensity={1.5}
+            mouseInteraction
+            clickRipple
+            intro
+            ripple={1}
+            wave={1}
+            variation={0}
+            interactionStrength={1}
+            fade={0}
+            lightMode={false}
+          />
+        </div>
         {/* Subtle Decorative Background Layer */}
         <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-green to-brand-green-dark" />
 
@@ -87,7 +120,7 @@ export const Home: React.FC = () => {
 
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
           {/* Hero Left Content */}
-          <div className="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left items-center lg:items-start">
+          <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left items-center lg:items-start">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -95,22 +128,34 @@ export const Home: React.FC = () => {
               className="inline-flex items-center space-x-2 border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 rounded-full self-center lg:self-start"
             >
               <Star className="w-3.5 h-3.5 fill-brand-gold text-brand-gold" />
-              <span className="font-sans text-[10px] sm:text-xs tracking-widest uppercase text-brand-gold font-bold">
+              <span className="font-sans text-[10px] sm:text-xs tracking-widest uppercase text-brand-gold-champagne font-bold">
                 Pune Bridal Makeup Artist
               </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-wide leading-tight text-brand-ivory max-w-4xl mx-auto lg:mx-0"
-            >
-              Luxury Bridal <br />
-              <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-brand-gold-champagne via-brand-gold to-brand-gold-champagne font-serif italic">
-                {MEHENDI_ENABLED ? 'Mehendi & Makeup' : 'Bridal Makeup'}
-              </span>
-            </motion.h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-wide leading-tight text-brand-ivory max-w-4xl mx-auto lg:mx-0">
+              <BlurText
+                as="span"
+                text="Luxury Bridal"
+                className="text-brand-ivory"
+                delay={120}
+                blur={8}
+                distance={24}
+                stepDuration={0.45}
+                trigger="load"
+              />
+              <br />
+              <BlurText
+                as="span"
+                text={MEHENDI_ENABLED ? 'Mehendi & Makeup' : 'Bridal Makeup'}
+                className="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold-champagne via-brand-gold to-brand-gold-champagne font-serif italic"
+                delay={160}
+                blur={8}
+                distance={24}
+                stepDuration={0.45}
+                trigger="load"
+              />
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -137,7 +182,7 @@ export const Home: React.FC = () => {
               {/* <Link to="/portfolio" className="w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    className="w-full justify-center rounded-full border-brand-gold/50 bg-brand-ivory/5 px-7 py-3.5 text-brand-gold shadow-[0_10px_24px_rgba(20,53,37,0.10)] backdrop-blur-sm hover:-translate-y-0.5 hover:bg-brand-gold/12 hover:border-brand-gold/70 hover:shadow-[0_14px_28px_rgba(184,155,29,0.18)]"
+                    className="w-full justify-center rounded-full border-brand-gold/50 bg-brand-ivory/5 px-7 py-3.5 text-brand-gold shadow-md backdrop-blur-sm hover:-translate-y-0.5 hover:bg-brand-gold/12 hover:border-brand-gold/70 hover:shadow-lg"
                   >
                     View Portfolio
                   </Button>
@@ -154,7 +199,7 @@ export const Home: React.FC = () => {
       rounded-full
       border
       border-brand-gold/40
-      bg-white/70
+      bg-brand-ivory/70
       px-8
       py-3.5
       text-[11px]
@@ -166,7 +211,7 @@ export const Home: React.FC = () => {
       transition-all
       duration-500
       hover:border-brand-gold
-      hover:bg-white
+      hover:bg-brand-champagne
     "
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-gold/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
@@ -191,10 +236,10 @@ export const Home: React.FC = () => {
                 </Button>
               </Link>
               <a
-                href={`https://wa.me/917040496065?text=${encodeURIComponent(`Hi Pradnya, I'm interested in ${DEFAULT_EVENT_TYPE}. Please send me the details.`)}`}
+                href={`https://wa.me/917050500350?text=${encodeURIComponent(`Hi Pradnya, I'm interested in ${DEFAULT_EVENT_TYPE}. Please send me the details.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center space-x-2 py-3.5 px-6 rounded border border-green-500 text-green-400 text-xs uppercase tracking-widest font-semibold hover:bg-green-500/10 transition-all duration-300"
+                className="flex items-center justify-center space-x-2 py-3.5 px-6 rounded border border-brand-gold text-brand-gold-champagne text-xs uppercase tracking-widest font-semibold hover:bg-brand-gold/10 transition-all duration-300"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>WhatsApp Inquiry</span>
@@ -203,23 +248,25 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Hero Right Image Frame */}
-          <div className="lg:col-span-5 relative flex justify-center mt-4 lg:mt-0">
+          <div className="order-1 lg:order-2 lg:col-span-5 relative flex justify-center mt-4 lg:mt-0">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8 }}
-              className="relative w-full max-w-[320px] sm:max-w-[380px] lg:w-80 h-[360px] sm:h-[440px] lg:h-[480px] rounded-t-full border-4 border-brand-gold/40 overflow-hidden shadow-2xl"
+              className="relative w-full max-w-[320px] sm:max-w-[380px] lg:w-80 h-[432px] sm:h-[440px] lg:h-[480px] rounded-t-full border-4 border-brand-gold/40 overflow-hidden shadow-2xl"
             >
               <img
-                src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80"
+                src={img}
                 alt="Bridal makeup look with refined eye makeup and glowing skin"
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-green-dark/45 to-transparent" />
             </motion.div>
 
             {/* Absolute Badges */}
-            <div className="hidden sm:block absolute -bottom-4 -left-4 sm:left-2 bg-brand-gold/90 text-brand-green-dark p-4 rounded shadow-lg border border-brand-ivory/20 max-w-[160px] text-center backdrop-blur-sm">
+            <div className="hidden sm:block absolute -bottom-4 -left-4 sm:left-2 bg-brand-gold text-brand-button-text p-4 rounded shadow-lg border border-brand-ivory/20 max-w-[160px] text-center backdrop-blur-sm">
               <p className="font-serif text-2xl font-bold leading-none">
                 1,200+
               </p>
@@ -244,15 +291,25 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      <section
+        className="border-y border-brand-gold/30 bg-brand-green-dark py-4 text-brand-gold-champagne sm:py-5"
+        aria-label="Bridal services"
+      >
+        <ScrollVelocity
+          text="Bridal • Reception • Hair • Saree Draping"
+          className="font-serif text-xl uppercase tracking-[0.14em] sm:text-2xl lg:text-3xl"
+        />
+      </section>
+
       {/* 2. Trust Indicators Bar */}
       <section className="bg-brand-beige py-8 border-b border-brand-gold/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+          <motion.div {...scrollRevealProps} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div className="flex flex-col items-center">
               <span className="font-serif text-3xl font-bold text-brand-green-dark">
                 8+ Years
               </span>
-              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal/70 mt-1">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal mt-1">
                 Elite Experience
               </span>
             </div>
@@ -261,7 +318,7 @@ export const Home: React.FC = () => {
               <span className="font-serif text-3xl font-bold text-brand-green-dark">
                 1,200+
               </span>
-              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal/70 mt-1">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal mt-1">
                 Brides Served
               </span>
             </div>
@@ -270,7 +327,7 @@ export const Home: React.FC = () => {
               <span className="font-serif text-3xl font-bold text-brand-green-dark">
                 {MEHENDI_ENABLED ? '100%' : 'HD + Airbrush'}
               </span>
-              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal/70 mt-1">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal mt-1">
                 {MEHENDI_ENABLED ? 'Organic Henna' : 'Bridal Makeup Techniques'}
               </span>
             </div>
@@ -279,44 +336,45 @@ export const Home: React.FC = () => {
               <span className="font-serif text-3xl font-bold text-brand-green-dark">
                 Pune & PCMC
               </span>
-              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal/70 mt-1">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-brand-charcoal mt-1">
                 Prime Locations
               </span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* 3. Featured Services */}
       <section className="py-24 bg-brand-ivory relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <motion.div {...scrollRevealProps} className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl text-brand-green-dark tracking-wide font-bold">
               Our Bridal Specialities
             </h2>
-            <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+            <p className="font-sans text-sm text-brand-charcoal mt-3">
               Meticulously crafted services designed to give you a flawless look
               for each ceremony.
             </p>
             <Divider variant="simple" />
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <motion.div {...scrollRevealProps} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {services?.filter(isPublicServiceEnabled).slice(0, 4).map((service) => (
               <GlassCard
                 key={service.id}
                 className="flex flex-col h-full bg-brand-beige/20"
                 hoverEffect={true}
+                spotlight
               >
                 <div className="relative h-48 w-full rounded overflow-hidden mb-6 border border-brand-gold/15">
                   {service.portfolioExamples?.[0] ? (
-                    <img src={service.portfolioExamples[0]} alt={service.title} loading="lazy" className="w-full h-full object-cover" />
+                    <img src={service.portfolioExamples[0]} alt={service.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center">
-                      <span className="font-sans text-[9px] uppercase tracking-widest text-brand-green-dark/55">Image coming soon</span>
+                      <span className="font-sans text-[9px] uppercase tracking-widest text-brand-green-dark">Image coming soon</span>
                     </div>
                   )}
-                  <div className="absolute top-3 left-3 bg-brand-green-dark text-brand-gold text-[9px] uppercase tracking-widest px-2.5 py-1 rounded font-sans font-bold shadow-md">
+                  <div className="absolute top-3 left-3 bg-brand-green-dark text-brand-gold-champagne text-[9px] uppercase tracking-widest px-2.5 py-1 rounded font-sans font-bold shadow-md">
                     {service.category}
                   </div>
                 </div>
@@ -325,13 +383,13 @@ export const Home: React.FC = () => {
                   {service.title}
                 </h3>
 
-                <p className="font-sans text-xs text-brand-charcoal/80 leading-relaxed mb-6 flex-grow">
+                <p className="font-sans text-xs text-brand-charcoal leading-relaxed mb-6 flex-grow">
                   {service.shortDescription}
                 </p>
 
                 <div className="flex items-center justify-between pt-4 border-t border-brand-gold/15">
                   <div>
-                    <span className="text-[10px] font-sans text-brand-charcoal/50 uppercase block">
+                    <span className="text-[10px] font-sans text-brand-charcoal uppercase block">
                       Starting from
                     </span>
                     <span className="font-serif text-base font-bold text-brand-green">
@@ -341,7 +399,7 @@ export const Home: React.FC = () => {
 
                   <Link
                     to={`/services/${service.id}`}
-                    className="flex items-center space-x-1.5 text-xs font-sans font-bold text-brand-gold hover:text-brand-gold-dark uppercase tracking-wider transition-colors"
+                    className="flex items-center space-x-1.5 text-xs font-sans font-bold text-brand-gold-dark hover:text-brand-green-dark uppercase tracking-wider transition-colors"
                   >
                     <span>Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -349,7 +407,7 @@ export const Home: React.FC = () => {
                 </div>
               </GlassCard>
             ))}
-          </div>
+          </motion.div>
 
           <div className="text-center mt-12">
             <Link to="/services">
@@ -367,26 +425,26 @@ export const Home: React.FC = () => {
       {/* 4. Portfolio Preview */}
       <section className="py-24 bg-brand-beige/35 border-y border-brand-gold/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <motion.div {...scrollRevealProps} className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl text-brand-green-dark tracking-wide font-semibold">
               Recent Masterpieces
             </h2>
-            <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+            <p className="font-sans text-sm text-brand-charcoal mt-3">
               Explore bridal makeup looks, reception glam, and real transformations created for Pune brides.
             </p>
             <Divider variant="simple" />
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
+          <motion.div {...scrollRevealProps} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
             {featuredPortfolio.map((item) => (
               <div
                 key={item.id}
                 className="group relative rounded overflow-hidden shadow-lg border border-brand-gold/20 bg-brand-ivory aspect-[9/16]"
               >
                 {hasPortfolioImage(item.imageUrl) ? (
-                  <img src={item.imageUrl} alt={item.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={item.imageUrl} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center"><span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark/55">Image coming soon</span></div>
+                  <div className="w-full h-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center"><span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark">Image coming soon</span></div>
                 )}
 
                 {/* Gold Gradient overlay */}
@@ -397,7 +455,7 @@ export const Home: React.FC = () => {
                   <span className="text-[9px] font-sans text-brand-gold-champagne uppercase tracking-widest font-bold">
                     {item.category.replace("-", " ")}
                   </span>
-                  <h3 className="font-serif text-lg font-bold mt-1 text-brand-gold">
+                  <h3 className="font-serif text-lg font-bold mt-1 text-brand-gold-champagne">
                     {item.title}
                   </h3>
                   <p className="font-sans text-xs text-brand-ivory/80 mt-1">
@@ -406,7 +464,7 @@ export const Home: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
+          </motion.div>
 
           <div className="text-center mt-12">
             <Link to="/portfolio">
@@ -419,22 +477,22 @@ export const Home: React.FC = () => {
       {/* 5. Bridal Journey */}
       <section className="py-24 bg-brand-ivory">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-20">
+          <motion.div {...scrollRevealProps} className="text-center max-w-2xl mx-auto mb-20">
             <h2 className="font-serif text-3xl sm:text-4xl text-brand-green-dark tracking-wide font-bold">
               Your Bridal Journey
             </h2>
-            <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+            <p className="font-sans text-sm text-brand-charcoal mt-3">
               We make booking and styling seamless. Here is how we craft your
               wedding look:
             </p>
             <Divider variant="simple" />
-          </div>
+          </motion.div>
 
           <div className="relative">
             {/* Horizontal Timeline Connector Line */}
             <div className="hidden lg:block absolute top-[44px] left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
+            <motion.div {...scrollRevealProps} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
               {journeySteps.map((step, idx) => (
                 <div
                   key={idx}
@@ -449,12 +507,12 @@ export const Home: React.FC = () => {
                     {step.title}
                   </h3>
 
-                  <p className="font-sans text-xs text-brand-charcoal/70 leading-relaxed max-w-[200px]">
+                  <p className="font-sans text-xs text-brand-charcoal leading-relaxed max-w-[200px]">
                     {step.desc}
                   </p>
                 </div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -469,11 +527,11 @@ export const Home: React.FC = () => {
             <Heart className="w-5 h-5 fill-brand-gold" />
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-brand-gold tracking-wide font-bold mb-12">
+          <motion.h2 {...scrollRevealProps} className="font-serif text-3xl sm:text-4xl text-brand-gold tracking-wide font-bold mb-12">
             Words From Real Brides
-          </h2>
+          </motion.h2>
 
-          <div className="space-y-12">
+          <motion.div {...scrollRevealProps} className="space-y-12">
             {featuredTestimonials.length > 0 ? (
               featuredTestimonials.map((t) => (
                 <div key={t.id} className="flex flex-col items-center">
@@ -490,7 +548,7 @@ export const Home: React.FC = () => {
                     "{t.reviewText}"
                   </blockquote>
 
-                  <cite className="font-sans text-xs uppercase tracking-wider text-brand-gold font-semibold mt-4 block">
+                  <cite className="font-sans text-xs uppercase tracking-wider text-brand-gold-champagne font-semibold mt-4 block">
                     — {t.clientName}, {t.location} (Wedded on{" "}
                     {new Date(t.weddingDate).toLocaleDateString("en-IN", {
                       month: "short",
@@ -501,17 +559,17 @@ export const Home: React.FC = () => {
                 </div>
               ))
             ) : (
-              <p className="font-sans text-sm text-brand-ivory/60">
+              <p className="font-sans text-sm text-brand-ivory/80">
                 Loading guest experiences...
               </p>
             )}
-          </div>
+          </motion.div>
 
           <div className="mt-12 text-center">
             <Link to="/testimonials">
               <Button
                 variant="outline"
-                className="border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10"
+                className="border-brand-gold/40 text-brand-gold-champagne hover:bg-brand-gold/10"
               >
                 View All Reviews
               </Button>
@@ -523,14 +581,14 @@ export const Home: React.FC = () => {
       {/* 7. FAQ Section */}
       <section className="py-24 bg-brand-ivory">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <motion.div {...scrollRevealProps} className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl text-brand-green-dark tracking-wide font-bold">
               Frequently Asked Questions
             </h2>
             <Divider variant="simple" />
-          </div>
+          </motion.div>
 
-          <div className="space-y-6">
+          <motion.div {...scrollRevealProps} className="space-y-6">
             {faqs.map((faq, index) => (
               <GlassCard
                 key={index}
@@ -540,28 +598,28 @@ export const Home: React.FC = () => {
                 <h3 className="font-serif text-base sm:text-lg text-brand-green font-bold flex items-center justify-between">
                   <span>{faq.q}</span>
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-brand-charcoal/80 mt-2.5 leading-relaxed">
+                <p className="font-sans text-xs sm:text-sm text-brand-charcoal mt-2.5 leading-relaxed">
                   {faq.a}
                 </p>
               </GlassCard>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* 8. Instagram Feed Mockup */}
       <section className="py-16 bg-brand-beige/20 border-t border-brand-gold/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <p className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">
+          <motion.div {...scrollRevealProps} className="text-center mb-8">
+            <p className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">
               Follow Our Artistry
             </p>
             <h2 className="font-serif text-2xl text-brand-green-dark mt-1 font-bold">
               @pradnyabridal
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <motion.div {...scrollRevealProps} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
             {[
               "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80",
               "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400&q=80",
@@ -575,11 +633,13 @@ export const Home: React.FC = () => {
                 href="https://instagram.com/pradnyabridal"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative aspect-[9/16] rounded overflow-hidden border border-brand-gold/10 block group shadow-sm"
+                className="relative aspect-[9/16] w-full shrink-0 snap-center rounded overflow-hidden border border-brand-gold/10 block group shadow-sm sm:w-auto sm:shrink"
               >
                 <img
                   src={img}
                   alt="Instagram Post"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-brand-green-dark/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-brand-gold">
@@ -587,7 +647,7 @@ export const Home: React.FC = () => {
                 </div>
               </a>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -597,8 +657,8 @@ export const Home: React.FC = () => {
         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
         <div className="absolute inset-0 opacity-10 bg-luxury-texture pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
-          <span className="font-serif text-brand-gold italic text-xl sm:text-2xl mb-2 block">
+        <motion.div {...scrollRevealProps} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+          <span className="font-serif text-brand-gold-champagne italic text-xl sm:text-2xl mb-2 block">
             Begin Your Bridal Styling Experience
           </span>
 
@@ -617,13 +677,13 @@ export const Home: React.FC = () => {
               </Button>
             </Link>
             <a
-              href="tel:+917040496065"
-              className="w-full sm:w-auto flex items-center justify-center space-x-2 py-3.5 px-6 rounded border border-brand-gold/40 text-brand-gold uppercase text-xs tracking-widest font-semibold hover:bg-brand-gold/15 transition-all"
+              href="tel:+917050500350"
+              className="w-full sm:w-auto flex items-center justify-center space-x-2 py-3.5 px-6 rounded border border-brand-gold/40 text-brand-gold-champagne uppercase text-xs tracking-widest font-semibold hover:bg-brand-gold/15 transition-all"
             >
               <span>Call Studio</span>
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

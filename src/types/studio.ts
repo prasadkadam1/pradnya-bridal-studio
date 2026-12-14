@@ -95,6 +95,7 @@ export interface Inquiry {
   budget: string;
   numberOfPeople: number;
   message: string;
+  serviceInterests?: string[];
   status: InquiryStatus;
   createdAt: string;
   lastContactedAt?: string;

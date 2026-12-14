@@ -66,7 +66,7 @@ export const ManageTestimonials: React.FC = () => {
       {/* Title */}
       <div className="border-b border-brand-gold/15 pb-6">
         <h1 className="font-serif text-3xl text-brand-green-dark font-bold">Reviews Manager</h1>
-        <p className="font-sans text-xs text-brand-charcoal/60 mt-1">Manage client testimonies and star ratings.</p>
+        <p className="font-sans text-xs text-brand-charcoal mt-1">Manage client testimonies and star ratings.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -176,7 +176,7 @@ export const ManageTestimonials: React.FC = () => {
             </div>
           ) : !testimonials || testimonials.length === 0 ? (
             <div className="text-center py-16 bg-brand-beige/10 border border-brand-gold/15 rounded">
-              <p className="font-serif text-base text-brand-charcoal/50">No verified reviews set up yet.</p>
+              <p className="font-serif text-base text-brand-charcoal">No verified reviews set up yet.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -190,7 +190,7 @@ export const ManageTestimonials: React.FC = () => {
                       <span className="text-[8px] bg-brand-beige text-brand-green-dark font-bold uppercase tracking-wider px-2 py-0.5 rounded">
                         {test.category}
                       </span>
-                      <span className={`text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${test.status === 'approved' ? 'bg-green-100 text-green-800' : test.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-800'}`}>
+                      <span className={`text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${test.status === 'approved' ? 'bg-brand-emerald-soft text-brand-green-dark' : test.status === 'rejected' ? 'bg-brand-blush/50 text-brand-blush-deep' : 'bg-brand-champagne/50 text-brand-gold-dark'}`}>
                         {test.status ?? 'needs approval'}
                       </span>
                       {test.isFeatured && (
@@ -201,7 +201,7 @@ export const ManageTestimonials: React.FC = () => {
                     </div>
                     
                     <h4 className="font-serif text-base text-brand-green font-bold mt-2">{test.clientName}</h4>
-                    <p className="text-[10px] text-brand-charcoal/50 mt-0.5">{test.location} • {new Date(test.weddingDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</p>
+                    <p className="text-[10px] text-brand-charcoal mt-0.5">{test.location} • {new Date(test.weddingDate).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</p>
                     
                     <div className="flex space-x-0.5 mt-1.5 mb-2">
                       {[...Array(test.starRating)].map((_, i) => (
@@ -209,7 +209,7 @@ export const ManageTestimonials: React.FC = () => {
                       ))}
                     </div>
 
-                    <p className="text-brand-charcoal/80 leading-relaxed italic">"{test.reviewText}"</p>
+                    <p className="text-brand-charcoal leading-relaxed italic">"{test.reviewText}"</p>
                   </div>
 
                   <div className="flex shrink-0 flex-col gap-2">
@@ -217,19 +217,19 @@ export const ManageTestimonials: React.FC = () => {
                       <button
                         onClick={() => updateStatusMutation.mutate({ id: test.id, status: 'approved' })}
                         disabled={updateStatusMutation.isPending}
-                        className="rounded bg-green-700 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white disabled:opacity-50"
+                        className="rounded bg-brand-green-dark px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-brand-ivory disabled:opacity-50"
                       >Approve</button>
                     )}
                     {test.status !== 'rejected' && (
                       <button
                         onClick={() => updateStatusMutation.mutate({ id: test.id, status: 'rejected' })}
                         disabled={updateStatusMutation.isPending}
-                        className="rounded bg-yellow-100 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-yellow-900 disabled:opacity-50"
+                        className="rounded bg-brand-champagne/50 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-brand-gold-dark disabled:opacity-50"
                       >Reject</button>
                     )}
                     <button
                       onClick={() => handleDelete(test.id)}
-                      className="flex items-center justify-center gap-1 rounded bg-red-50 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-red-600 hover:bg-red-100 border border-red-150 transition-colors"
+                      className="flex items-center justify-center gap-1 rounded bg-brand-blush/40 px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-brand-blush-deep hover:bg-brand-blush border border-brand-blush-deep/30 transition-colors"
                       title="Delete Review"
                     >
                       <Trash2 className="w-3 h-3" /> Delete

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../common/Header';
 import { Footer } from '../common/Footer';
 import { FloatingCTA } from '../ui/FloatingCTA';
+import CursorGlow from '../ui/CursorGlow';
 import updateSEOMetadata, { getCanonicalUrl } from '../../services/seo';
 import { getBreadcrumbSchema, getLocalBusinessSchema, getWebSiteSchema } from '../../utils/schemaMarkup';
 import { MEHENDI_ENABLED, STUDIO_NAME } from '../../config/siteFeatures';
@@ -13,6 +14,41 @@ export const AppLayout: React.FC = () => {
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    const main = document.querySelector<HTMLElement>('.page-content');
+    if (!main) return;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        (entry.target as HTMLElement).dataset.reveal = 'visible';
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+    const observeSections = () => {
+      const sections = main.querySelectorAll<HTMLElement>('section:not([data-reveal])');
+      const hasSections = main.querySelector('section');
+      const targets = hasSections
+        ? sections
+        : Array.from(main.children).filter((child): child is HTMLElement => child instanceof HTMLElement && !child.hasAttribute('data-reveal'));
+
+      targets.forEach((target) => {
+        target.dataset.reveal = 'pending';
+        revealObserver.observe(target);
+      });
+    };
+
+    observeSections();
+    const mutationObserver = new MutationObserver(observeSections);
+    mutationObserver.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      revealObserver.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -95,12 +131,12 @@ export const AppLayout: React.FC = () => {
   }, [pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden bg-brand-ivory selection:bg-brand-gold-champagne selection:text-brand-green-dark">
+    <div className="page-finish flex flex-col min-h-screen overflow-x-hidden bg-brand-ivory selection:bg-brand-gold-champagne selection:text-brand-green-dark">
       {/* Global Header */}
       <Header />
       
       {/* Main Page Content */}
-      <main className="flex-grow overflow-x-hidden">
+      <main className="page-content flex-grow overflow-x-hidden">
         <Outlet />
       </main>
 
@@ -109,6 +145,9 @@ export const AppLayout: React.FC = () => {
 
       {/* Conversions CTAs */}
       <FloatingCTA />
+
+      <div aria-hidden="true" className="page-edge-blur" />
+      <CursorGlow />
     </div>
   );
 };

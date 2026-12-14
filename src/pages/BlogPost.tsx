@@ -66,7 +66,7 @@ export const BlogPost: React.FC = () => {
     return (
       <div className="min-h-screen bg-brand-ivory flex flex-col items-center justify-center px-4">
         <h2 className="font-serif text-2xl text-brand-green-dark mb-4">Article Not Found</h2>
-        <p className="font-sans text-sm text-brand-charcoal/70 mb-6">The blog post you are looking for does not exist.</p>
+        <p className="font-sans text-sm text-brand-charcoal mb-6">The blog post you are looking for does not exist.</p>
         <Link to="/blog">
           <Button variant="primary">Back to Blog</Button>
         </Link>
@@ -104,7 +104,7 @@ export const BlogPost: React.FC = () => {
       if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
         const items = trimmed.split('\n');
         return (
-          <ul key={idx} className="list-disc pl-6 space-y-2 mb-4 text-left font-sans text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed">
+          <ul key={idx} className="list-disc pl-6 space-y-2 mb-4 text-left font-sans text-xs sm:text-sm text-brand-charcoal leading-relaxed">
             {items.map((item, itemIdx) => (
               <li key={itemIdx}>{item.substring(2)}</li>
             ))}
@@ -114,7 +114,7 @@ export const BlogPost: React.FC = () => {
       if (/^\d+\.\s/.test(trimmed)) {
         const items = trimmed.split('\n');
         return (
-          <ol key={idx} className="list-decimal pl-6 space-y-2.5 mb-4 text-left font-sans text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed">
+          <ol key={idx} className="list-decimal pl-6 space-y-2.5 mb-4 text-left font-sans text-xs sm:text-sm text-brand-charcoal leading-relaxed">
             {items.map((item, itemIdx) => {
               const textContent = item.replace(/^\d+\.\s+/, '');
               return <li key={itemIdx}>{textContent}</li>;
@@ -134,7 +134,7 @@ export const BlogPost: React.FC = () => {
 
       // Normal paragraph
       return (
-        <p key={idx} className="font-sans text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed mb-4 text-left">
+        <p key={idx} className="font-sans text-xs sm:text-sm text-brand-charcoal leading-relaxed mb-4 text-left">
           {trimmed}
         </p>
       );
@@ -171,7 +171,7 @@ export const BlogPost: React.FC = () => {
         </h1>
 
         {/* Metadata */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs font-sans text-brand-charcoal/60 mb-8 border-b border-brand-gold/15 pb-6">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs font-sans text-brand-charcoal mb-8 border-b border-brand-gold/15 pb-6">
           <div className="flex items-center space-x-2">
             <Calendar className="w-4 h-4 text-brand-gold" />
             <span>{new Date(post.createdAt).toLocaleDateString('en-IN', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
@@ -202,7 +202,7 @@ export const BlogPost: React.FC = () => {
         <div className="mt-12 p-6 sm:p-8 rounded bg-brand-beige/35 border border-brand-gold/30 flex flex-col sm:flex-row items-center justify-between gap-6 text-left shadow-sm">
           <div>
             <h3 className="font-serif text-xl text-brand-green-dark font-bold">Prepare for Your Big Day</h3>
-            <p className="font-sans text-xs text-brand-charcoal/70 mt-1 leading-relaxed">
+            <p className="font-sans text-xs text-brand-charcoal mt-1 leading-relaxed">
               Let us help you design your dream bridal look. Book a personal makeup and mehendi trial in Pune, Maharashtra.
             </p>
           </div>

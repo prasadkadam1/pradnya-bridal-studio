@@ -58,11 +58,11 @@ export const Testimonials: React.FC = () => {
         
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Makeup Client Stories</span>
+            <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Makeup Client Stories</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             Client Experiences
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
               Read client stories about their bridal makeup and celebration looks.
           </p>
           <Divider variant="simple" />
@@ -77,17 +77,17 @@ export const Testimonials: React.FC = () => {
             <div className="flex justify-center space-x-0.5 mt-2">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-brand-gold text-brand-gold" />)}
             </div>
-            <span className="font-sans text-[10px] uppercase text-brand-charcoal/50 mt-1">Average from approved reviews</span>
+            <span className="font-sans text-[10px] uppercase text-brand-charcoal mt-1">Average from approved reviews</span>
           </div>
 
           <div className="md:border-l md:border-r border-brand-gold/15 py-4 flex flex-col justify-center">
             <span className="font-serif text-3xl font-bold text-brand-green-dark">{testimonials?.length ?? '—'}</span>
-            <span className="font-sans text-[10px] uppercase tracking-wider text-brand-charcoal/65 mt-1">Published Reviews</span>
+            <span className="font-sans text-[10px] uppercase tracking-wider text-brand-charcoal mt-1">Published Reviews</span>
           </div>
 
           <div className="flex flex-col justify-center">
             <span className="font-serif text-3xl font-bold text-brand-green-dark">{publicReviews.length}</span>
-            <span className="font-sans text-[10px] tracking-wider uppercase text-brand-charcoal/65 mt-1">Makeup Client Stories</span>
+            <span className="font-sans text-[10px] tracking-wider uppercase text-brand-charcoal mt-1">Makeup Client Stories</span>
           </div>
         </div>
 
@@ -141,7 +141,7 @@ export const Testimonials: React.FC = () => {
                 </div>
 
                 {/* Review Text */}
-                <p className="font-sans text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed flex-grow italic mb-6">
+                <p className="font-sans text-xs sm:text-sm text-brand-charcoal leading-relaxed flex-grow italic mb-6">
                   "{review.reviewText}"
                 </p>
 
@@ -150,7 +150,7 @@ export const Testimonials: React.FC = () => {
                   <h4 className="font-serif text-base text-brand-green-dark font-bold">
                     {review.clientName}
                   </h4>
-                  <div className="flex items-center justify-between text-[10px] font-sans text-brand-charcoal/50 mt-1">
+                  <div className="flex items-center justify-between text-[10px] font-sans text-brand-charcoal mt-1">
                     <span>{review.location}</span>
                     <span className="flex items-center space-x-1">
                       <Calendar className="w-3 h-3" />
@@ -167,13 +167,13 @@ export const Testimonials: React.FC = () => {
         <section className="mt-20 max-w-3xl mx-auto" aria-labelledby="review-form-heading">
           <GlassCard className="bg-brand-beige/20 border-brand-gold/20 p-6 sm:p-8" hoverEffect={false}>
             <div className="text-center mb-7">
-              <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Your Story Matters</span>
+              <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Your Story Matters</span>
               <h2 id="review-form-heading" className="font-serif text-2xl sm:text-3xl text-brand-green-dark font-bold mt-2">Share Your Experience</h2>
-              <p className="font-sans text-sm text-brand-charcoal/70 mt-2">Reviews are checked by our team before they appear on the site.</p>
+              <p className="font-sans text-sm text-brand-charcoal mt-2">Reviews are checked by our team before they appear on the site.</p>
             </div>
 
             {submitted ? (
-              <div role="status" className="rounded border border-green-200 bg-green-50 p-5 text-center text-sm text-green-800">
+              <div role="status" className="rounded border border-brand-green/20 bg-brand-emerald-soft p-5 text-center text-sm text-brand-green-dark">
                 Thank you for sharing your feedback. It has been received and will be published after review.
               </div>
             ) : (
@@ -186,7 +186,7 @@ export const Testimonials: React.FC = () => {
                   <Input label="Wedding Date" type="date" error={errors.weddingDate?.message} {...register('weddingDate', { required: 'Please select your wedding date' })} />
                 </div>
                 <Input label="Your Review" as="textarea" rows={5} placeholder="Tell us about your experience..." error={errors.reviewText?.message} {...register('reviewText', { required: 'Please write your review', minLength: { value: 10, message: 'Please enter at least 10 characters' }, maxLength: { value: 2000, message: 'Review must be 2,000 characters or fewer' } })} />
-                {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+                {submitError && <p role="alert" className="text-sm text-brand-blush-deep">{submitError}</p>}
                 <Button type="submit" variant="primary" className="w-full sm:w-auto justify-center" loading={addReviewMutation.isPending}>
                   <Send className="w-4 h-4 mr-2" /> Submit Review
                 </Button>

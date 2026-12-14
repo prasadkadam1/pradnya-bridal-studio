@@ -43,11 +43,11 @@ export const Portfolio: React.FC = () => {
         
         {/* Page Editorial Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Our Gallery</span>
+          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Our Gallery</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             Bridal Makeup Portfolio
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
             {MEHENDI_ENABLED ? 'A visual anthology of our mehendi artistry and customized makeup looks.' : 'Explore bridal makeup, reception glam, and occasion looks created for modern Pune brides.'}
           </p>
           <Divider variant="simple" />
@@ -100,10 +100,10 @@ export const Portfolio: React.FC = () => {
         ) : filteredItems.length === 0 ? (
           <div className="text-center py-20 bg-brand-beige/10 border border-dashed border-brand-gold/30 rounded">
             <p className="font-serif text-lg text-brand-green">No portfolio items found</p>
-            <p className="font-sans text-xs text-brand-charcoal/60 mt-1">Try resetting your filters or search query.</p>
+            <p className="font-sans text-xs text-brand-charcoal mt-1">Try resetting your filters or search query.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+          <div className="columns-2 sm:columns-3 xl:columns-4 gap-4 sm:gap-6">
             {filteredItems.map((item) => (
               <motion.div
                 key={item.id}
@@ -111,14 +111,14 @@ export const Portfolio: React.FC = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
-                className="relative aspect-[9/16] rounded border border-brand-gold/20 bg-brand-ivory shadow group overflow-hidden cursor-pointer"
+                className="relative mb-4 sm:mb-6 w-full break-inside-avoid rounded border border-brand-gold/20 bg-brand-ivory shadow group overflow-hidden cursor-pointer"
                 onClick={() => setLightboxItem(item)}
               >
                 {/* Image */}
                 {hasPortfolioImage(item.imageUrl) ? (
-                  <img src={item.imageUrl} alt={item.title} loading="lazy" className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.02]" />
+                  <img src={item.imageUrl} alt={item.title} loading="lazy" className="w-full h-auto object-cover block transition-transform duration-500 group-hover:scale-[1.02]" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center"><span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark/55">Image coming soon</span></div>
+                  <div className="aspect-[4/5] w-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center"><span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark">Image coming soon</span></div>
                 )}
 
                 {/* Dark Hover overlay */}
@@ -131,7 +131,7 @@ export const Portfolio: React.FC = () => {
                     {item.category.replace('-', ' ')}
                   </span>
                   
-                  <h3 className="font-serif text-base font-bold text-brand-gold mt-1">
+                  <h3 className="font-serif text-base font-bold text-brand-gold-champagne mt-1">
                     {item.title}
                   </h3>
                   
@@ -161,7 +161,7 @@ export const Portfolio: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+            className="fixed inset-0 z-50 bg-brand-green-dark/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
           >
             {/* Click outside to close container */}
             <div className="absolute inset-0" onClick={() => setLightboxItem(null)} />
@@ -183,16 +183,16 @@ export const Portfolio: React.FC = () => {
             >
               
               {/* Image Pane */}
-              <div className="flex-1 bg-black flex items-center justify-center overflow-hidden max-h-[50vh] md:max-h-[80vh]">
+              <div className="flex-1 bg-brand-green-dark flex items-center justify-center overflow-hidden max-h-[50vh] md:max-h-[80vh]">
                 {hasPortfolioImage(lightboxItem.imageUrl) ? (
                   <img src={lightboxItem.imageUrl} alt={lightboxItem.title} className="max-w-full max-h-full object-contain" />
-                ) : <span className="font-sans text-xs uppercase tracking-widest text-brand-gold">Image coming soon</span>}
+                ) : <span className="font-sans text-xs uppercase tracking-widest text-brand-gold-champagne">Image coming soon</span>}
               </div>
 
               {/* Text Pane */}
               <div className="w-full md:w-80 p-5 sm:p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-brand-gold/20 shrink-0 text-left bg-brand-green-dark/95">
                 <div className="space-y-4">
-                  <span className="text-[9px] font-sans text-brand-gold uppercase tracking-widest font-bold">
+                  <span className="text-[9px] font-sans text-brand-gold-champagne uppercase tracking-widest font-bold">
                     {lightboxItem.category.replace('-', ' ')}
                   </span>
                   
@@ -215,10 +215,10 @@ export const Portfolio: React.FC = () => {
 
                 <div className="pt-6 sm:pt-8 space-y-3">
                   <a
-                    href={`https://wa.me/917040496065?text=Hi%20Pradnya%2C%20I%27m%20interested%20in%20a%20design%20similar%20to%20your%20portfolio%20item%20"${encodeURIComponent(lightboxItem.title)}"%20(${lightboxItem.id}).`}
+                    href={`https://wa.me/917050500350?text=Hi%20Pradnya%2C%20I%27m%20interested%20in%20a%20design%20similar%20to%20your%20portfolio%20item%20"${encodeURIComponent(lightboxItem.title)}"%20(${lightboxItem.id}).`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center space-x-2 py-3 rounded bg-[#25D366] text-white uppercase text-xs tracking-widest font-semibold hover:bg-[#20ba5a] transition-all duration-300"
+                    className="w-full flex items-center justify-center space-x-2 py-3 rounded bg-brand-green text-brand-ivory uppercase text-xs tracking-widest font-semibold hover:bg-brand-green-light transition-all duration-300"
                   >
                     <MessageSquare className="w-4 h-4 fill-current" />
                     <span>Inquire on WhatsApp</span>

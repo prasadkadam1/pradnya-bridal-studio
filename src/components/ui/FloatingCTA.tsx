@@ -5,14 +5,14 @@ import { DEFAULT_EVENT_TYPE, STUDIO_NAME } from '../../config/siteFeatures';
 
 export const FloatingCTA: React.FC = () => {
   // Pre-filled WhatsApp message for bridal inquiries
-  const whatsappUrl = `https://wa.me/917040496065?text=${encodeURIComponent(`Hi ${STUDIO_NAME}, I visited your website and would like to enquire about ${DEFAULT_EVENT_TYPE} for my wedding.`)}`;
+  const whatsappUrl = `https://wa.me/917050500350?text=${encodeURIComponent(`Hi ${STUDIO_NAME}, I visited your website and would like to enquire about ${DEFAULT_EVENT_TYPE} for my wedding.`)}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center space-y-4 pointer-events-none">
       
       {/* Phone Call Floating Button (Mobile Only) */}
       <motion.a
-        href="tel:+917040496065"
+        href="tel:+917050500350"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1, type: "spring" }}
@@ -34,7 +34,7 @@ export const FloatingCTA: React.FC = () => {
         transition={{ delay: 0.5, type: "spring" }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        className="pointer-events-auto flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20ba5a] transition-all duration-300 relative group"
+        className="pointer-events-auto flex items-center justify-center w-14 h-14 bg-brand-green text-brand-ivory rounded-full shadow-lg hover:bg-brand-green-light transition-all duration-300 relative group"
         aria-label="Chat on WhatsApp"
       >
         {/* Tooltip */}

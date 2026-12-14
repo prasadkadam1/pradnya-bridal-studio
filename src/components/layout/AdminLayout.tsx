@@ -45,7 +45,7 @@ export const AdminLayout: React.FC = () => {
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
           </svg>
-          <span className="font-sans text-xs tracking-wider uppercase font-semibold text-brand-gold">
+          <span className="font-sans text-xs tracking-wider uppercase font-semibold text-brand-gold-dark">
             Loading Admin Panel...
           </span>
         </div>
@@ -61,7 +61,7 @@ export const AdminLayout: React.FC = () => {
   const activeClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center space-x-3 px-4 py-3 rounded-md text-sm font-sans tracking-wide transition-all ${
       isActive 
-        ? 'bg-brand-gold text-brand-green-dark font-semibold shadow' 
+        ? 'bg-brand-gold text-brand-button-text font-semibold shadow'
         : 'text-brand-ivory/70 hover:text-brand-ivory hover:bg-brand-green-light/40'
     }`;
 
@@ -71,7 +71,7 @@ export const AdminLayout: React.FC = () => {
       {/* Mobile Header */}
       <header className="md:hidden w-full bg-brand-green-dark text-brand-ivory flex justify-between items-center px-4 sm:px-6 py-4 border-b border-brand-gold/20 shadow-md">
         <div className="flex flex-col">
-          <span className="font-serif text-lg tracking-wider text-brand-gold font-bold">
+          <span className="font-serif text-lg tracking-wider text-brand-gold-champagne font-bold">
             PRADNYA MAKEUP ADMIN
           </span>
           {isMockMode && (
@@ -91,14 +91,14 @@ export const AdminLayout: React.FC = () => {
       {/* Sidebar (Desktop) */}
       <aside className="hidden md:flex flex-col w-72 bg-brand-green-dark text-brand-ivory border-r border-brand-gold/20 shadow-xl shrink-0">
         <div className="px-6 py-8 border-b border-brand-gold/15 flex flex-col">
-          <span className="font-serif text-xl tracking-wider text-brand-gold font-bold">
+          <span className="font-serif text-xl tracking-wider text-brand-gold-champagne font-bold">
             PRADNYA MAKEUP
           </span>
           <span className="font-sans text-[10px] tracking-widest text-brand-gold-champagne uppercase font-medium mt-1">
             Bridal Makeup Admin Panel
           </span>
           {isMockMode && (
-            <span className="inline-block mt-2 self-start bg-brand-gold/10 text-brand-gold text-[9px] px-2 py-0.5 rounded font-sans uppercase font-bold border border-brand-gold/20">
+            <span className="inline-block mt-2 self-start bg-brand-gold/10 text-brand-gold-champagne text-[9px] px-2 py-0.5 rounded font-sans uppercase font-bold border border-brand-gold/20">
               Demo Active
             </span>
           )}
@@ -125,7 +125,7 @@ export const AdminLayout: React.FC = () => {
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-4 py-2.5 rounded-md text-sm font-sans tracking-wide text-red-300 hover:text-white hover:bg-red-950/40 border border-red-950/20 hover:border-red-800/40 transition-all font-semibold"
+            className="w-full flex items-center space-x-3 px-4 py-2.5 rounded-md text-sm font-sans tracking-wide text-brand-blush hover:text-brand-ivory hover:bg-brand-blush/10 border border-brand-blush/20 hover:border-brand-blush/40 transition-all font-semibold"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -142,7 +142,7 @@ export const AdminLayout: React.FC = () => {
               animate={{ opacity: 0.4 }}
               exit={{ opacity: 0 }}
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 z-40 bg-black md:hidden"
+              className="fixed inset-0 z-40 bg-brand-green-dark md:hidden"
             />
             <motion.div
               initial={{ x: '-100%' }}
@@ -153,7 +153,7 @@ export const AdminLayout: React.FC = () => {
             >
               <div className="flex justify-between items-center mb-8 border-b border-brand-gold/15 pb-4">
                 <div className="flex flex-col">
-                  <span className="font-serif text-lg tracking-wider text-brand-gold font-bold">
+                  <span className="font-serif text-lg tracking-wider text-brand-gold-champagne font-bold">
                     PRADNYA
                   </span>
                   <span className="font-sans text-[8px] uppercase text-brand-gold-champagne tracking-widest">
@@ -192,7 +192,7 @@ export const AdminLayout: React.FC = () => {
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-md text-sm font-sans tracking-wide text-red-300 border border-red-950 hover:bg-red-950/20"
+                  className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-md text-sm font-sans tracking-wide text-brand-blush border border-brand-blush/30 hover:bg-brand-blush/10"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>

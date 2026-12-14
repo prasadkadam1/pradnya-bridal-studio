@@ -118,7 +118,7 @@ export const ManageBlogs: React.FC = () => {
       {/* Title */}
       <div className="border-b border-brand-gold/15 pb-6">
         <h1 className="font-serif text-3xl text-brand-green-dark font-bold">Blog Manager</h1>
-        <p className="font-sans text-xs text-brand-charcoal/60 mt-1">Compose and publish SEO beauty articles.</p>
+        <p className="font-sans text-xs text-brand-charcoal mt-1">Compose and publish SEO beauty articles.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -185,7 +185,7 @@ export const ManageBlogs: React.FC = () => {
 
               {/* SEO Specs */}
               <div className="bg-brand-beige/25 p-4 rounded border border-brand-gold/15 space-y-4">
-                <h4 className="font-sans text-[10px] uppercase font-bold tracking-widest text-brand-gold">SEO Meta Configurations</h4>
+                <h4 className="font-sans text-[10px] uppercase font-bold tracking-widest text-brand-gold-dark">SEO Meta Configurations</h4>
                 
                 <Input
                   label="Meta Title Tag"
@@ -253,7 +253,7 @@ export const ManageBlogs: React.FC = () => {
             </div>
           ) : !blogs || blogs.length === 0 ? (
             <div className="text-center py-16 bg-brand-beige/10 border border-brand-gold/15 rounded">
-              <p className="font-serif text-base text-brand-charcoal/50">No blog posts drafted yet.</p>
+              <p className="font-serif text-base text-brand-charcoal">No blog posts drafted yet.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -264,13 +264,13 @@ export const ManageBlogs: React.FC = () => {
                 >
                   <div className="text-left font-sans text-xs flex-grow">
                     <span className={`inline-block text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                      post.published ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                      post.published ? 'bg-brand-emerald-soft text-brand-green-dark' : 'bg-brand-champagne/50 text-brand-gold-dark'
                     }`}>
                       {post.published ? 'Published' : 'Draft'}
                     </span>
                     <h4 className="font-serif text-base text-brand-green font-bold mt-1.5 leading-snug line-clamp-1">{post.title}</h4>
-                    <p className="text-[10px] text-brand-charcoal/50 font-mono mt-0.5">Slug: {post.id}</p>
-                    <p className="text-brand-charcoal/70 mt-1 line-clamp-2">{post.excerpt}</p>
+                    <p className="text-[10px] text-brand-charcoal font-mono mt-0.5">Slug: {post.id}</p>
+                    <p className="text-brand-charcoal mt-1 line-clamp-2">{post.excerpt}</p>
                   </div>
 
                   <div className="flex space-x-2 shrink-0">
@@ -283,7 +283,7 @@ export const ManageBlogs: React.FC = () => {
                     </button>
                     <button
                       onClick={() => handleDelete(post.id)}
-                      className="p-1.5 rounded bg-red-50 text-red-600 hover:bg-red-100 border border-red-150 transition-colors"
+                      className="p-1.5 rounded bg-brand-blush/40 text-brand-blush-deep hover:bg-brand-blush border border-brand-blush-deep/30 transition-colors"
                       title="Delete Post"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

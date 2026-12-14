@@ -65,7 +65,7 @@ export const Availability: React.FC = () => {
       {/* Title */}
       <div className="border-b border-brand-gold/15 pb-6">
         <h1 className="font-serif text-3xl text-brand-green-dark font-bold">Booking Calendar</h1>
-        <p className="font-sans text-xs text-brand-charcoal/60 mt-1">Manage studio date locks and slots availability.</p>
+        <p className="font-sans text-xs text-brand-charcoal mt-1">Manage studio date locks and slots availability.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -130,7 +130,7 @@ export const Availability: React.FC = () => {
             </div>
           ) : !availabilityList || availabilityList.length === 0 ? (
             <div className="text-center py-16 bg-brand-beige/10 border border-brand-gold/15 rounded">
-              <p className="font-serif text-base text-brand-charcoal/50">No calendar overrides set. All dates default to Available.</p>
+              <p className="font-serif text-base text-brand-charcoal">No calendar overrides set. All dates default to Available.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -141,33 +141,33 @@ export const Availability: React.FC = () => {
                     key={item.date} 
                     className={`p-5 rounded border flex items-center justify-between gap-4 bg-brand-ivory shadow-sm ${
                       item.status === 'booked' 
-                        ? 'border-red-200 bg-red-50/10' 
-                        : 'border-yellow-200 bg-yellow-50/10'
+                        ? 'border-brand-blush-deep/30 bg-brand-blush/30'
+                        : 'border-brand-gold/30 bg-brand-champagne/30'
                     }`}
                   >
                     <div className="flex items-start space-x-3.5 text-left font-sans text-xs">
                       {item.status === 'booked' ? (
-                        <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                        <AlertTriangle className="w-5 h-5 text-brand-blush-deep shrink-0 mt-0.5" />
                       ) : (
-                        <AlertTriangle className="w-5 h-5 text-yellow-600 shrink-0 mt-0.5" />
+                        <AlertTriangle className="w-5 h-5 text-brand-gold-dark shrink-0 mt-0.5" />
                       )}
                       
                       <div>
                         <p className="font-serif text-base font-bold text-brand-green-dark">
                           {new Date(item.date).toLocaleDateString('en-IN', { dateStyle: 'long' })}
                         </p>
-                        <p className="text-[10px] text-brand-charcoal/50 mt-0.5 uppercase tracking-wider font-bold">
-                          Status: <span className={item.status === 'booked' ? 'text-red-700' : 'text-yellow-700'}>{item.status}</span>
+                        <p className="text-[10px] text-brand-charcoal mt-0.5 uppercase tracking-wider font-bold">
+                          Status: <span className={item.status === 'booked' ? 'text-brand-blush-deep' : 'text-brand-gold-dark'}>{item.status}</span>
                         </p>
                         {item.notes && (
-                          <p className="text-brand-charcoal/80 mt-1.5 leading-relaxed">{item.notes}</p>
+                          <p className="text-brand-charcoal mt-1.5 leading-relaxed">{item.notes}</p>
                         )}
                       </div>
                     </div>
 
                     <button
                       onClick={() => handleRemoveOverride(item.date)}
-                      className="p-2 rounded bg-red-50 text-red-600 hover:bg-red-100 border border-red-150 transition-colors shrink-0"
+                      className="p-2 rounded bg-brand-blush/40 text-brand-blush-deep hover:bg-brand-blush border border-brand-blush-deep/30 transition-colors shrink-0"
                       title="Clear Blockout"
                     >
                       <Trash2 className="w-4 h-4" />

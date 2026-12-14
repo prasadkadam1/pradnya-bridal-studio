@@ -25,11 +25,11 @@ export const Services: React.FC = () => {
         
         {/* Editorial Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Our Offerings</span>
+          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Our Offerings</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             Signature Services
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
             Custom styling for modern brides, wedding guests, and festive ceremonies.
           </p>
           <Divider variant="simple" />
@@ -67,6 +67,7 @@ export const Services: React.FC = () => {
                 key={service.id} 
                 className="bg-brand-beige/20 border border-brand-gold/20 flex flex-col sm:flex-row gap-6 p-6 sm:p-8"
                 hoverEffect={true}
+                spotlight
               >
                 {/* Image Section */}
                 <div className="w-full sm:w-48 h-56 shrink-0 rounded overflow-hidden border border-brand-gold/15 relative">
@@ -79,10 +80,10 @@ export const Services: React.FC = () => {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-brand-green-dark/5 px-4 text-center">
-                      <span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark/55">Image coming soon</span>
+                      <span className="font-sans text-[10px] uppercase tracking-widest text-brand-green-dark">Image coming soon</span>
                     </div>
                   )}
-                  <div className="absolute bottom-2 left-2 bg-brand-green-dark/90 text-brand-gold text-[8px] uppercase tracking-widest font-bold px-2 py-0.5 rounded">
+                  <div className="absolute bottom-2 left-2 bg-brand-green-dark/90 text-brand-gold-champagne text-[8px] uppercase tracking-widest font-bold px-2 py-0.5 rounded">
                     {service.category}
                   </div>
                 </div>
@@ -93,7 +94,7 @@ export const Services: React.FC = () => {
                     {service.title}
                   </h2>
 
-                  <div className="flex items-center space-x-4 text-xs font-sans text-brand-charcoal/60 mb-4">
+                  <div className="flex items-center space-x-4 text-xs font-sans text-brand-charcoal mb-4">
                     <span className="flex items-center space-x-1">
                       <Clock className="w-3.5 h-3.5 text-brand-gold" />
                       <span>{service.duration}</span>
@@ -104,7 +105,7 @@ export const Services: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="font-sans text-xs text-brand-charcoal/80 leading-relaxed mb-6">
+                  <p className="font-sans text-xs text-brand-charcoal leading-relaxed mb-6">
                     {service.shortDescription}
                   </p>
 

@@ -30,11 +30,11 @@ export const Blog: React.FC = () => {
         
         {/* Page Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold font-bold">Bridal Advice</span>
+          <span className="font-sans text-xs tracking-widest uppercase text-brand-gold-dark font-bold">Bridal Advice</span>
           <h1 className="font-serif text-4xl sm:text-5xl text-brand-green-dark tracking-wide font-bold mt-2">
             Wedding Beauty Blog
           </h1>
-          <p className="font-sans text-sm text-brand-charcoal/70 mt-3">
+          <p className="font-sans text-sm text-brand-charcoal mt-3">
             Tips, guides, and trends to help you prepare your skin and style for the big day.
           </p>
           <Divider variant="simple" />
@@ -102,7 +102,7 @@ export const Blog: React.FC = () => {
                 </div>
 
                 {/* Meta details */}
-                <div className="flex items-center space-x-4 text-[10px] font-sans text-brand-charcoal/50 mb-3">
+                <div className="flex items-center space-x-4 text-[10px] font-sans text-brand-charcoal mb-3">
                   <span className="flex items-center space-x-1">
                     <Calendar className="w-3 h-3 text-brand-gold" />
                     <span>{new Date(post.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
@@ -120,7 +120,7 @@ export const Blog: React.FC = () => {
                 </h2>
 
                 {/* Excerpt */}
-                <p className="font-sans text-xs text-brand-charcoal/80 leading-relaxed flex-grow mb-6">
+                <p className="font-sans text-xs text-brand-charcoal leading-relaxed flex-grow mb-6">
                   {post.excerpt}
                 </p>
 
@@ -136,7 +136,7 @@ export const Blog: React.FC = () => {
 
                   <Link 
                     to={`/blog/${post.id}`} 
-                    className="flex items-center space-x-1 text-xs font-sans font-bold text-brand-gold hover:text-brand-gold-dark uppercase tracking-wider transition-colors"
+                    className="flex items-center space-x-1 text-xs font-sans font-bold text-brand-gold-dark hover:text-brand-green-dark uppercase tracking-wider transition-colors"
                   >
                     <span>Read Article</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -78,6 +78,7 @@ export const Leads: React.FC = () => {
       "WhatsApp",
       "Email",
       "Event Type",
+      "Service Interests",
       "Event Date",
       "Location",
       "Budget",
@@ -99,6 +100,7 @@ export const Leads: React.FC = () => {
       inq.whatsappNumber,
       inq.email,
       inq.eventType,
+      `"${(inq.serviceInterests || []).join(', ').replace(/"/g, '""')}"`,
       inq.eventDate,
       inq.location,
       inq.budget || '',
@@ -232,7 +234,7 @@ export const Leads: React.FC = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-brand-gold/15 pb-6">
         <div>
           <h1 className="font-serif text-3xl text-brand-green-dark font-bold">Booking Inquiries</h1>
-          <p className="font-sans text-xs text-brand-charcoal/60 mt-1">Review and manage client leads.</p>
+          <p className="font-sans text-xs text-brand-charcoal mt-1">Review and manage client leads.</p>
         </div>
         
         <Button 
@@ -312,19 +314,19 @@ export const Leads: React.FC = () => {
                   <tr key={inq.id} className="hover:bg-brand-beige/5 transition-colors">
                     <td className="py-4 px-6">
                       <p className="font-bold text-brand-green-dark text-sm">{inq.name}</p>
-                      <p className="text-[10px] text-brand-charcoal/50 mt-0.5">{inq.phone}</p>
+                      <p className="text-[10px] text-brand-charcoal mt-0.5">{inq.phone}</p>
                     </td>
                     <td className="py-4 px-6">
-                      <p className="font-semibold text-brand-charcoal/80">{inq.eventType}</p>
-                      <p className="text-[10px] text-brand-charcoal/50 mt-0.5 flex items-center space-x-1">
+                      <p className="font-semibold text-brand-charcoal">{inq.eventType}</p>
+                      <p className="text-[10px] text-brand-charcoal mt-0.5 flex items-center space-x-1">
                         <Calendar className="w-3 h-3 text-brand-gold" />
                         <span>{new Date(inq.eventDate).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</span>
                       </p>
                     </td>
-                    <td className="py-4 px-6 text-brand-charcoal/70">
+                    <td className="py-4 px-6 text-brand-charcoal">
                       <p className="font-medium">{inq.location}</p>
                       {inq.numberOfPeople > 1 && (
-                        <p className="text-[10px] text-brand-charcoal/50 mt-0.5">Guests: {inq.numberOfPeople}</p>
+                        <p className="text-[10px] text-brand-charcoal mt-0.5">Guests: {inq.numberOfPeople}</p>
                       )}
                     </td>
                     <td className="py-4 px-6">
@@ -332,10 +334,10 @@ export const Leads: React.FC = () => {
                         value={inq.status}
                         onChange={(e) => handleStatusChange(inq.id, e.target.value)}
                         className={`px-3 py-1.5 rounded-full border text-[9px] uppercase font-bold tracking-wider focus:outline-none cursor-pointer ${
-                          inq.status === 'new' ? 'bg-blue-50 border-blue-200 text-blue-800' :
-                          inq.status === 'contacted' ? 'bg-yellow-50 border-yellow-200 text-yellow-800' :
-                          inq.status === 'booked' ? 'bg-green-50 border-green-200 text-green-800' :
-                          'bg-gray-50 border-gray-200 text-gray-800'
+                          inq.status === 'new' ? 'bg-brand-emerald-soft border-brand-green/20 text-brand-green-dark' :
+                          inq.status === 'contacted' ? 'bg-brand-champagne/50 border-brand-gold/30 text-brand-gold-dark' :
+                          inq.status === 'booked' ? 'bg-brand-blush/50 border-brand-blush-deep/30 text-brand-blush-deep' :
+                          'bg-brand-ivory-soft border-brand-emerald-muted/20 text-brand-emerald-muted'
                         }`}
                       >
                         <option value="new">new</option>
@@ -355,7 +357,7 @@ export const Leads: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleDelete(inq.id)}
-                          className="p-1.5 rounded bg-red-50 text-red-600 hover:bg-red-100 transition-colors border border-red-200"
+                          className="p-1.5 rounded bg-brand-blush/40 text-brand-blush-deep hover:bg-brand-blush transition-colors border border-brand-blush-deep/30"
                           title="Delete Lead"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -377,7 +379,7 @@ export const Leads: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-brand-green-dark/50 backdrop-blur-sm flex items-center justify-center p-4"
           >
             {/* Click outside container to close */}
             <div className="absolute inset-0" onClick={() => setSelectedInquiry(null)} />
@@ -392,8 +394,8 @@ export const Leads: React.FC = () => {
               {/* Header card */}
               <div className="bg-brand-green-dark text-brand-ivory px-6 py-4 flex justify-between items-center border-b border-brand-gold/20">
                 <div>
-                  <h3 className="font-serif text-lg text-brand-gold font-bold">Inquiry Specifications</h3>
-                  <p className="text-[10px] font-sans text-brand-ivory/60 mt-0.5">ID: {selectedInquiry.id}</p>
+                  <h3 className="font-serif text-lg text-brand-gold-champagne font-bold">Inquiry Specifications</h3>
+                  <p className="text-[10px] font-sans text-brand-ivory/80 mt-0.5">ID: {selectedInquiry.id}</p>
                 </div>
                 
                 <button
@@ -414,18 +416,18 @@ export const Leads: React.FC = () => {
                     <span className="font-bold text-brand-green-dark text-base">{selectedInquiry.name}</span>
                   </div>
                   
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-brand-charcoal/80 pt-2 border-t border-brand-gold/5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-brand-charcoal pt-2 border-t border-brand-gold/5">
                     <div className="flex items-center space-x-2">
                       <Phone className="w-3.5 h-3.5 text-brand-gold" />
                       <span>{selectedInquiry.phone}</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <MessageSquare className="w-3.5 h-3.5 text-green-500 fill-green-500/20" />
+                      <MessageSquare className="w-3.5 h-3.5 text-brand-green fill-brand-green/20" />
                       <a 
                         href={`https://wa.me/${selectedInquiry.whatsappNumber}`} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-green-600 font-semibold hover:underline"
+                        className="text-brand-green-dark font-semibold hover:underline"
                       >
                         {selectedInquiry.whatsappNumber}
                       </a>
@@ -441,7 +443,7 @@ export const Leads: React.FC = () => {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <Clock3 className="w-4 h-4 text-brand-gold" />
-                      <p className="font-sans text-[10px] uppercase tracking-widest text-brand-charcoal/50 font-semibold">
+                      <p className="font-sans text-[10px] uppercase tracking-widest text-brand-charcoal font-semibold">
                         Follow-up Plan
                       </p>
                     </div>
@@ -455,7 +457,7 @@ export const Leads: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                      <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                         Next Follow-up Date
                       </label>
                       <input
@@ -467,7 +469,7 @@ export const Leads: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                      <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                         Preferred Channel
                       </label>
                       <select
@@ -483,7 +485,7 @@ export const Leads: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                       Reminder Notes
                     </label>
                     <textarea
@@ -496,7 +498,7 @@ export const Leads: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                       Internal Notes
                     </label>
                     <textarea
@@ -509,7 +511,7 @@ export const Leads: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                       Quick Reply Template
                     </label>
                     <select
@@ -526,7 +528,7 @@ export const Leads: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal/50">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-brand-charcoal">
                       Preview Message
                     </label>
                     <textarea
@@ -612,11 +614,11 @@ export const Leads: React.FC = () => {
                 <div className="p-4 rounded border border-brand-gold/15 bg-brand-beige/25 space-y-3.5 font-sans text-xs">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Event Type</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Event Type</p>
                       <p className="font-bold text-brand-green-dark mt-0.5">{selectedInquiry.eventType}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Event Date</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Event Date</p>
                       <p className="font-bold text-brand-green-dark mt-0.5">
                         {new Date(selectedInquiry.eventDate).toLocaleDateString('en-IN', { dateStyle: 'long' })}
                       </p>
@@ -625,18 +627,18 @@ export const Leads: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-4 pt-2.5 border-t border-brand-gold/10">
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Venue Location</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Venue Location</p>
                       <p className="font-bold text-brand-green-dark mt-0.5">{selectedInquiry.location}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Invoiced Budget</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Invoiced Budget</p>
                       <p className="font-bold text-brand-green mt-0.5">{selectedInquiry.budget || 'Not Specified'}</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 pt-2.5 border-t border-brand-gold/10">
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Next Follow-up</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Next Follow-up</p>
                       <p className="font-bold text-brand-green-dark mt-0.5">
                         {selectedInquiry.nextFollowUpDate
                           ? new Date(selectedInquiry.nextFollowUpDate).toLocaleDateString('en-IN', { dateStyle: 'long' })
@@ -644,7 +646,7 @@ export const Leads: React.FC = () => {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Preferred Channel</p>
+                      <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Preferred Channel</p>
                       <p className="font-bold text-brand-green-dark mt-0.5 capitalize">
                         {selectedInquiry.preferredContactChannel || 'WhatsApp'}
                       </p>
@@ -652,21 +654,29 @@ export const Leads: React.FC = () => {
                   </div>
 
                   <div className="pt-2.5 border-t border-brand-gold/10">
-                    <p className="text-[10px] text-brand-charcoal/50 uppercase font-semibold">Total Guests Count</p>
+                    <p className="text-[10px] text-brand-charcoal uppercase font-semibold">Total Guests Count</p>
                     <p className="font-bold text-brand-green-dark mt-0.5">{selectedInquiry.numberOfPeople || 1} Person(s)</p>
                   </div>
                 </div>
 
                 {/* Message */}
+                {selectedInquiry.serviceInterests?.length ? (
+                  <div className="space-y-1.5">
+                    <p className="font-sans text-[10px] uppercase text-brand-charcoal font-semibold">Services of Interest</p>
+                    <p className="p-3 bg-brand-ivory border border-brand-gold/10 rounded font-sans text-xs text-brand-charcoal leading-relaxed">{selectedInquiry.serviceInterests.join(', ')}</p>
+                  </div>
+                ) : null}
+
+                {/* Message */}
                 <div className="space-y-1.5">
-                  <p className="font-sans text-[10px] uppercase text-brand-charcoal/50 font-semibold">Client Notes</p>
-                  <div className="p-3 bg-brand-ivory border border-brand-gold/10 rounded font-sans text-xs text-brand-charcoal/80 leading-relaxed italic whitespace-pre-wrap">
+                  <p className="font-sans text-[10px] uppercase text-brand-charcoal font-semibold">Client Notes</p>
+                  <div className="p-3 bg-brand-ivory border border-brand-gold/10 rounded font-sans text-xs text-brand-charcoal leading-relaxed italic whitespace-pre-wrap">
                     "{selectedInquiry.message || 'No additional notes provided.'}"
                   </div>
                 </div>
 
                 {selectedInquiry.lastContactedAt && (
-                  <div className="p-3 rounded border border-brand-gold/10 bg-brand-ivory text-[11px] text-brand-charcoal/70">
+                  <div className="p-3 rounded border border-brand-gold/10 bg-brand-ivory text-[11px] text-brand-charcoal">
                     Last contacted on{' '}
                     {new Date(selectedInquiry.lastContactedAt).toLocaleString('en-IN', {
                       dateStyle: 'medium',
@@ -678,15 +688,15 @@ export const Leads: React.FC = () => {
                 {/* Status selector */}
                 <div className="flex items-center justify-between pt-4 border-t border-brand-gold/10 font-sans text-xs">
                   <div className="flex flex-col space-y-1">
-                    <span className="text-[10px] uppercase text-brand-charcoal/50 font-semibold">Update Lead Status</span>
+                    <span className="text-[10px] uppercase text-brand-charcoal font-semibold">Update Lead Status</span>
                     <select
                       value={selectedInquiry.status}
                       onChange={(e) => handleStatusChange(selectedInquiry.id, e.target.value)}
                       className={`px-3 py-1.5 rounded-full border text-[9px] uppercase font-bold tracking-wider focus:outline-none cursor-pointer ${
-                        selectedInquiry.status === 'new' ? 'bg-blue-50 border-blue-200 text-blue-800' :
-                        selectedInquiry.status === 'contacted' ? 'bg-yellow-50 border-yellow-200 text-yellow-800' :
-                        selectedInquiry.status === 'booked' ? 'bg-green-50 border-green-200 text-green-800' :
-                        'bg-gray-50 border-gray-200 text-gray-800'
+                        selectedInquiry.status === 'new' ? 'bg-brand-emerald-soft border-brand-green/20 text-brand-green-dark' :
+                        selectedInquiry.status === 'contacted' ? 'bg-brand-champagne/50 border-brand-gold/30 text-brand-gold-dark' :
+                        selectedInquiry.status === 'booked' ? 'bg-brand-blush/50 border-brand-blush-deep/30 text-brand-blush-deep' :
+                        'bg-brand-ivory-soft border-brand-emerald-muted/20 text-brand-emerald-muted'
                       }`}
                     >
                       <option value="new">new</option>
@@ -698,7 +708,7 @@ export const Leads: React.FC = () => {
 
                   <button
                     onClick={() => handleDelete(selectedInquiry.id)}
-                    className="flex items-center space-x-2 py-2 px-4 rounded border border-red-200 bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition-colors"
+                    className="flex items-center space-x-2 py-2 px-4 rounded border border-brand-blush-deep/30 bg-brand-blush/40 text-brand-blush-deep text-xs font-bold hover:bg-brand-blush transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete inquiry</span>

@@ -77,13 +77,13 @@ export const Login: React.FC = () => {
             </div>
             <div>
               <h2 className="font-serif text-xl text-brand-green-dark font-bold">Admin Portal Login</h2>
-              <p className="font-sans text-[11px] text-brand-charcoal/60 mt-0.5">Access studio operations dashboard</p>
+              <p className="font-sans text-[11px] text-brand-charcoal mt-0.5">Access studio operations dashboard</p>
             </div>
           </div>
 
           {authError && (
-            <div className="mb-6 p-4 bg-red-50 text-red-800 border border-red-200 rounded flex items-start space-x-2">
-              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+            <div className="mb-6 p-4 bg-brand-blush/40 text-brand-blush-deep border border-brand-blush-deep/30 rounded flex items-start space-x-2">
+              <AlertCircle className="w-5 h-5 text-brand-blush-deep shrink-0" />
               <span className="font-sans text-xs">{authError}</span>
             </div>
           )}
@@ -117,7 +117,7 @@ export const Login: React.FC = () => {
 
           {/* Help Banner if in Mock Mode */}
           {isMockMode && (
-            <div className="mt-8 p-4 bg-brand-beige/40 rounded border border-brand-gold/25 text-brand-charcoal/80 text-[11px] font-sans leading-relaxed">
+            <div className="mt-8 p-4 bg-brand-beige/40 rounded border border-brand-gold/25 text-brand-charcoal text-[11px] font-sans leading-relaxed">
               <div className="flex items-center space-x-1.5 text-brand-green font-bold mb-1 uppercase tracking-wider">
                 <UserCheck className="w-3.5 h-3.5 text-brand-gold" />
                 <span>Demo Environment Active</span>
